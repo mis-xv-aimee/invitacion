@@ -1,0 +1,2376 @@
+<!DOCTYPE html>
+<html lang="es" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta id="viewport-meta" name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0, user-scalable=yes">
+    <title>Mis XV Años - Aimee Sarai</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- xlsx-js-style para generar archivos Excel (.xlsx) con diseño, colores y bordes -->
+    <script src="https://cdn.jsdelivr.net/npm/xlsx-js-style@1.2.0/dist/xlsx.bundle.js"></script>
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Alex+Brush&family=Cinzel+Decorative:wght@400;700;900&family=Cormorant+Garamond:ital,wght@0,400;0,600;0,700;1,400;1,600&family=Great+Vibes&family=Montserrat:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <!-- FontAwesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <script>
+        /* Configuración de colores y tipografías personalizadas en Tailwind */
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        bayou: {
+                            950: '#536D4B',
+                            900: '#65845C',
+                            800: '#74966A',
+                            700: '#85A77B',
+                            600: '#97B88D',
+                        },
+                        sage: {
+                            100: '#F6F9F2',
+                            200: '#E2ECE0',
+                            300: '#C5D8C1',
+                        },
+                        gold: {
+                            light: '#FFF3BD',
+                            DEFAULT: '#DFC173',
+                            dark: '#9B7B2E',
+                        },
+                        cream: '#FFFDF7',
+                        firefly: '#FFF7B8'
+                    },
+                    fontFamily: {
+                        curl: ['"Alex Brush"', '"Great Vibes"', 'cursive'],
+                        script: ['"Great Vibes"', 'cursive'],
+                        deco: ['"Cinzel Decorative"', 'serif'],
+                        serif: ['"Cormorant Garamond"', 'serif'],
+                        sans: ['"Montserrat"', 'sans-serif'],
+                    }
+                }
+            }
+        };
+    </script>
+
+    <style>
+        /* Fondo damasco botánico y estados de bloqueo/desbloqueo de portada */
+        .botanical-damask-bg {
+            background-color: #7D9E72;
+            background-image:
+                repeating-linear-gradient(45deg, rgba(255, 253, 235, 0.04) 0px, rgba(255, 253, 235, 0.04) 1px, transparent 1px, transparent 4px),
+                url("data:image/svg+xml,%3Csvg width='120' height='120' viewBox='0 0 120 120' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' stroke='%233C5435' stroke-width='1.1' stroke-opacity='0.22'%3E%3Cpath d='M60 8C67 24 67 42 60 54C53 42 53 24 60 8Z'/%3E%3Cpath d='M60 112C67 96 67 78 60 66C53 78 53 96 60 112Z'/%3E%3Cpath d='M8 60C24 67 42 67 54 60C42 53 24 53 8 60Z'/%3E%3Cpath d='M112 60C96 67 78 67 66 60C78 53 96 53 112 60Z'/%3E%3Ccircle cx='60' cy='60' r='6'/%3E%3Ccircle cx='60' cy='60' r='2.5' fill='%233C5435' fill-opacity='0.18'/%3E%3Cpath d='M25 25C36 25 44 33 44 44C33 44 25 36 25 25Z'/%3E%3Cpath d='M95 25C84 25 76 33 76 44C87 44 95 36 95 25Z'/%3E%3Cpath d='M25 95C36 95 44 87 44 76C33 76 25 84 25 95Z'/%3E%3Cpath d='M95 95C84 95 76 87 76 76C87 76 95 84 95 95Z'/%3E%3Cpath d='M0 20C15 20 20 35 35 35M120 20C105 20 100 35 85 35M0 100C15 100 20 85 35 85M120 100C105 100 100 85 85 85'/%3E%3C/g%3E%3C/svg%3E"),
+                radial-gradient(circle at 50% 25%, rgba(141, 174, 130, 0.85) 0%, rgba(118, 152, 107, 0.95) 90%);
+        }
+
+        body.envelope-locked {
+            overflow: hidden !important;
+            height: 100dvh;
+            position: fixed;
+            width: 100%;
+            inset: 0;
+        }
+
+        body.envelope-unlocked {
+            overflow-x: hidden;
+            overflow-y: auto;
+            position: relative;
+            height: auto;
+        }
+
+        .text-gold-bright-foil {
+            background: linear-gradient(135deg, #FFFDF5 0%, #FFE98A 35%, #DFB445 70%, #FFF5C2 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            filter: drop-shadow(0 2px 6px rgba(20, 32, 16, 0.72)) drop-shadow(0 0 10px rgba(255, 243, 189, 0.25));
+        }
+
+        .text-gold-foil {
+            background: linear-gradient(135deg, #FFFDF7 0%, #F9E29C 48%, #CFA03B 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            filter: drop-shadow(0 2px 5px rgba(22, 35, 18, 0.65));
+        }
+
+        .bayou-seal {
+            background: radial-gradient(circle at 30% 30%, #FFF7B8, #DFC173 60%, #9B7B2E 100%);
+            box-shadow: 0 0 25px rgba(255, 243, 189, 0.45), inset 0 2px 6px rgba(255, 255, 255, 0.65);
+        }
+
+        @keyframes lilyFloat {
+            0%, 100% { transform: translateY(0px); }
+            50% { transform: translateY(-5px); }
+        }
+        .animate-lily {
+            animation: lilyFloat 3.6s ease-in-out infinite;
+        }
+
+        @keyframes crownBurst {
+            0% { transform: scale(1); filter: brightness(1); }
+            50% { transform: scale(1.18); filter: brightness(1.35); }
+            100% { transform: scale(0.95); opacity: 0; }
+        }
+        .crown-opening-effect {
+            animation: crownBurst 0.65s ease-out forwards;
+        }
+
+        @keyframes ringExpand {
+            0% { transform: scale(0.85); opacity: 0.9; }
+            100% { transform: scale(2.3); opacity: 0; }
+        }
+        .crown-magic-ring {
+            position: absolute;
+            inset: 0;
+            border-radius: 9999px;
+            border: 2px solid #FFF3BD;
+            pointer-events: none;
+            animation: ringExpand 0.9s ease-out forwards;
+        }
+
+        @keyframes sealHaloPulse {
+            0% { transform: scale(0.96); opacity: 0.85; }
+            70% { transform: scale(1.36); opacity: 0; }
+            100% { transform: scale(1.36); opacity: 0; }
+        }
+        .seal-pulse-halo {
+            position: absolute;
+            inset: -4px;
+            border-radius: 9999px;
+            border: 2px solid #FFF3BD;
+            box-shadow: 0 0 18px rgba(255, 243, 189, 0.75);
+            pointer-events: none;
+            animation: sealHaloPulse 2.2s cubic-bezier(0.24, 0, 0.38, 1) infinite;
+        }
+        .seal-pulse-halo-delayed {
+            animation-delay: 1.1s;
+        }
+
+        @keyframes tapFingerGesture {
+            0%, 100% { transform: translate(0, 0) scale(1); }
+            45% { transform: translate(-4px, -6px) scale(0.88); }
+            70% { transform: translate(0, 0) scale(1); }
+        }
+        .animate-tap-gesture {
+            animation: tapFingerGesture 1.7s ease-in-out infinite;
+        }
+
+        #envelope-screen {
+            transition: opacity 0.85s ease, transform 0.85s ease;
+        }
+
+        #envelope-screen.opened {
+            opacity: 0;
+            transform: scale(1.06);
+            pointer-events: none;
+        }
+
+        @keyframes pulseMusic {
+            0%, 100% { box-shadow: 0 0 0 0 rgba(255, 243, 189, 0.55); }
+            50% { box-shadow: 0 0 0 10px rgba(255, 243, 189, 0); }
+        }
+        .music-active {
+            animation: pulseMusic 2s infinite;
+        }
+
+        .reveal {
+            opacity: 0;
+            transform: translateY(20px);
+            transition: opacity 0.8s ease-out, transform 0.8s ease-out;
+        }
+        .reveal.active {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        .bayou-card-frame {
+            box-shadow: 0 25px 75px rgba(34, 48, 30, 0.5);
+        }
+
+        /* Evita zoom molesto en dispositivos móviles al enfocar campos */
+        input, select, textarea {
+            font-size: 16px !important;
+        }
+    </style>
+</head>
+<body class="botanical-damask-bg text-cream font-sans antialiased envelope-locked selection:bg-gold-light selection:text-bayou-950">
+
+    <!-- Canvas de luciérnagas decorativas -->
+    <canvas id="fireflies-canvas" class="fixed inset-0 pointer-events-none z-[60]"></canvas>
+
+    <!-- 1. PORTADA INTERACTIVA -->
+    <div id="envelope-screen" class="fixed inset-0 z-50 botanical-damask-bg flex items-center justify-center p-4 sm:p-6">
+        <div class="absolute w-80 h-80 rounded-full bg-bayou-600/25 blur-3xl pointer-events-none"></div>
+
+        <div class="max-w-md w-full bg-[#65845C] backdrop-blur-xl border-2 border-gold-light/80 rounded-3xl shadow-[0_25px_70px_rgba(32,45,28,0.55)] relative overflow-hidden">
+            <svg class="w-full h-32 sm:h-36 block pointer-events-none drop-shadow-[0_8px_14px_rgba(32,45,28,0.3)]" viewBox="0 0 400 140" preserveAspectRatio="none">
+                <defs>
+                    <linearGradient id="flapGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+                        <stop offset="0%" stop-color="#65845C"/>
+                        <stop offset="100%" stop-color="#65845C"/>
+                    </linearGradient>
+                </defs>
+                <path d="M0 140 L155 75 M400 140 L245 75" stroke="#FFF6D6" stroke-opacity="0.4" stroke-width="1"/>
+                <path d="M0 0 L400 0 L200 128 Z" fill="url(#flapGrad)"/>
+                <path d="M0 0 L200 128 L400 0" fill="none" stroke="#FFF6D6" stroke-width="2"/>
+            </svg>
+
+            <div class="relative z-10 -mt-16 sm:-mt-20 flex flex-col items-center text-center px-6 pb-8 sm:pb-10">
+                <button id="open-invitation-btn" type="button" aria-label="Abrir Invitación Especial" class="group relative flex flex-col items-center focus:outline-none cursor-pointer">
+                    <div id="crown-seal-wrapper" class="bayou-seal relative w-24 h-24 sm:w-28 sm:h-28 rounded-full flex items-center justify-center border-2 border-gold-light animate-lily">
+                        <span class="seal-pulse-halo" aria-hidden="true"></span>
+                        <span class="seal-pulse-halo seal-pulse-halo-delayed" aria-hidden="true"></span>
+                        <span class="absolute -bottom-1 -right-1 z-20 w-8 h-8 rounded-full bg-bayou-950 border border-gold-light text-gold-light shadow-lg flex items-center justify-center animate-tap-gesture pointer-events-none" aria-hidden="true">
+                            <i class="fa-solid fa-hand-pointer text-sm"></i>
+                        </span>
+                        <div class="w-20 h-20 sm:w-24 sm:h-24 rounded-full border border-white/45 bg-bayou-950/90 flex items-center justify-center shadow-inner">
+                            <svg class="w-14 h-10 sm:w-16 sm:h-12 drop-shadow-[0_2px_6px_rgba(255,247,184,0.6)] group-hover:scale-110 transition-transform duration-300" viewBox="0 0 100 68" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                <path d="M16 52L10 24L32 37L50 14L68 37L90 24L84 52H16Z" fill="url(#crownGrad)" stroke="#FFF7B8" stroke-width="1.4" stroke-linejoin="round"/>
+                                <rect x="18" y="55" width="64" height="5" rx="2.5" fill="#DFC173"/>
+                                <ellipse cx="50" cy="36" rx="4.5" ry="7" fill="#94BD68" stroke="#FFF7B8" stroke-width="1.1"/>
+                                <ellipse cx="30" cy="42" rx="3" ry="5" fill="#94BD68" stroke="#FFF7B8" stroke-width="0.9"/>
+                                <ellipse cx="70" cy="42" rx="3" ry="5" fill="#94BD68" stroke="#FFF7B8" stroke-width="0.9"/>
+                                <circle cx="50" cy="10" r="3.2" fill="#FFF7B8"/>
+                                <circle cx="10" cy="20" r="2.4" fill="#FFF7B8"/>
+                                <circle cx="90" cy="20" r="2.4" fill="#FFF7B8"/>
+                                <defs>
+                                    <linearGradient id="crownGrad" x1="10" y1="14" x2="90" y2="52" gradientUnits="userSpaceOnUse">
+                                        <stop stop-color="#FFFDF5"/>
+                                        <stop offset="0.5" stop-color="#DFC173"/>
+                                        <stop offset="1" stop-color="#9B7B2E"/>
+                                    </linearGradient>
+                                </defs>
+                            </svg>
+                        </div>
+                    </div>
+                </button>
+
+                <h2 class="w-full text-center font-curl text-4xl sm:text-5xl text-gold-bright-foil mt-3 mb-3 leading-tight px-2">
+                    Invitación Especial
+                </h2>
+
+                <div class="w-full text-center px-4 sm:px-5 py-4 rounded-2xl bg-bayou-950/75 border border-gold-light/55 shadow-inner">
+                    <p class="font-serif italic text-base sm:text-lg text-white text-center leading-relaxed tracking-normal">
+                        “Hay sueños que nacen bajo el brillo de las estrellas y se vuelven realidad cuando se comparten con quienes más queremos de la mano de Dios...”
+                    </p>
+                </div>
+            </div>
+
+            <div class="absolute bottom-3 left-3 w-6 h-6 border-b-2 border-l-2 border-gold-light/80 rounded-bl-lg pointer-events-none"></div>
+            <div class="absolute bottom-3 right-3 w-6 h-6 border-b-2 border-r-2 border-gold-light/80 rounded-br-lg pointer-events-none"></div>
+        </div>
+    </div>
+
+    <!-- CONTROLES FLOTANTES DE MÚSICA Y ANFITRIONA -->
+    <div id="floating-audio-controls" class="fixed bottom-5 right-5 z-[9999] flex items-center gap-2.5 pointer-events-auto">
+        <audio id="evangeline-audio-player" src="https://files.catbox.moe/neur2m.mp3" preload="auto" loop playsinline class="hidden"></audio>
+
+        <button id="music-toggle-btn" type="button" title="Reproducir / Pausar: Ma Belle Evangeline" aria-label="Control de música"
+            class="relative w-11 h-11 rounded-full bg-bayou-950/95 backdrop-blur border-2 border-gold-light text-gold-light shadow-2xl flex items-center justify-center active:scale-95 hover:scale-105 transition-transform focus:outline-none cursor-pointer">
+            <i id="music-icon" class="fa-solid fa-music text-sm pointer-events-none"></i>
+        </button>
+
+        <button id="host-panel-btn" type="button" title="Panel de Anfitriona (Excel de Confirmaciones)" aria-label="Panel de anfitriona"
+            class="relative w-11 h-11 rounded-full bg-bayou-950/95 backdrop-blur border-2 border-gold-light/80 text-gold-light hover:border-gold-light shadow-xl flex items-center justify-center cursor-pointer active:scale-95 transition-transform focus:outline-none">
+            <i class="fa-solid fa-crown text-sm pointer-events-none"></i>
+        </button>
+    </div>
+
+    <!-- MODAL PANEL DE ANFITRIONA -->
+    <div id="host-modal" class="hidden fixed inset-0 z-[10001] botanical-damask-bg flex items-center justify-center p-4">
+        <div class="w-full max-w-lg bg-[#65845C] border-2 border-gold-light/85 rounded-3xl p-5 sm:p-6 shadow-2xl text-cream relative max-h-[90dvh] flex flex-col overflow-hidden">
+            <div class="relative z-10 flex flex-col overflow-y-auto pr-0.5 flex-1">
+                <div class="flex items-center justify-between border-b border-gold-light/40 pb-3 mb-4">
+                    <div>
+                        <p class="font-deco text-xs uppercase tracking-[0.2em] text-gold-light">Control de Anfitriona</p>
+                        <h3 class="font-serif text-xl font-bold text-cream">Lista de Confirmaciones · Aimee Sarai</h3>
+                    </div>
+                    <div class="flex items-center gap-2">
+                        <button type="button" id="refresh-host-data-btn" title="Actualizar datos desde Google Sheets"
+                            class="hidden px-3 h-9 rounded-full bg-bayou-950 border border-gold-light/60 text-gold-light hover:bg-gold-light hover:text-bayou-950 text-xs font-bold items-center gap-1.5 cursor-pointer transition-colors">
+                            <i id="refresh-host-icon" class="fa-solid fa-rotate"></i>
+                            <span class="hidden sm:inline">Actualizar</span>
+                        </button>
+                        <button type="button" id="close-host-modal" aria-label="Cerrar panel de anfitriona"
+                            class="w-9 h-9 rounded-full bg-bayou-950 border border-gold-light/50 text-gold-light hover:bg-gold-light hover:text-bayou-950 flex items-center justify-center cursor-pointer">
+                            <i class="fa-solid fa-xmark"></i>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Indicador de estado de sincronización con Google Sheets -->
+                <div id="host-sync-status" class="hidden -mt-2 mb-3 px-3 py-1.5 rounded-xl bg-bayou-950/80 border border-gold-light/30 items-center justify-between text-[11px] text-sage-100">
+                    <span id="host-sync-status-text" class="flex items-center gap-1.5">
+                        <i class="fa-solid fa-circle-check text-emerald-300"></i>
+                        <span>Listo para sincronizar</span>
+                    </span>
+                    <div class="flex items-center gap-2">
+                        <span id="host-sync-timestamp" class="text-gold-light/90 font-medium"></span>
+                        <button type="button" id="clear-local-rsvp-btn" title="Recargar caché local desde Google Sheets"
+                            class="underline text-sage-200 hover:text-gold-light cursor-pointer">
+                            Limpiar caché local
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Pantalla de acceso con PIN -->
+                <div id="host-pin-screen" class="space-y-4 py-2">
+                    <p class="text-xs sm:text-sm text-sage-100">Ingresa el PIN de anfitriona para ver confirmaciones, gestionar mesas y descargar el Excel actualizado.</p>
+                    <div class="flex gap-2">
+                        <input type="password" id="host-pin-input" inputmode="numeric" pattern="[0-9]*" maxlength="6" placeholder="Ingresa tu PIN"
+                            class="flex-1 px-3.5 py-2.5 rounded-xl bg-bayou-950 border border-gold-light/50 text-white placeholder-sage-200/60 focus:border-gold-light outline-none text-sm tracking-widest">
+                        <button type="button" id="unlock-host-btn"
+                            class="px-5 py-2.5 rounded-xl bg-gradient-to-r from-gold-light via-gold to-gold-light text-bayou-950 text-xs uppercase tracking-wider font-bold cursor-pointer hover:brightness-105">
+                            Entrar
+                        </button>
+                    </div>
+                    <p id="host-pin-error" class="hidden text-xs text-red-300 font-semibold">PIN incorrecto. Intenta de nuevo.</p>
+                </div>
+
+                <!-- Panel principal de anfitriona -->
+                <div id="host-dashboard-screen" class="hidden overflow-y-auto space-y-4 pr-1">
+                    <div id="host-confirm-box" class="hidden p-3 rounded-2xl bg-bayou-950 border border-amber-300/75 space-y-2.5 shadow-lg">
+                        <p id="host-confirm-message" class="text-xs text-gold-light font-medium leading-relaxed"></p>
+                        <div class="flex justify-end gap-2">
+                            <button type="button" id="host-confirm-cancel-btn"
+                                class="px-3 py-1.5 rounded-lg bg-bayou-900 border border-gold-light/40 text-xs text-sage-100 hover:bg-bayou-800 cursor-pointer">
+                                Cancelar
+                            </button>
+                            <button type="button" id="host-confirm-accept-btn"
+                                class="px-3.5 py-1.5 rounded-lg bg-red-700 hover:bg-red-600 text-xs text-white font-bold cursor-pointer">
+                                Confirmar
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Gestor de lista por mesa y envío WhatsApp -->
+                    <div class="p-3.5 rounded-2xl bg-bayou-950/75 border border-gold-light/40 space-y-3">
+                        <div class="flex items-center justify-between gap-2">
+                            <span class="font-deco text-xs uppercase tracking-wider text-gold-light flex items-center gap-1.5">
+                                <i class="fa-brands fa-whatsapp text-sm text-[#25D366]"></i> Lista por Mesa · Envío WhatsApp
+                            </span>
+                            <span id="guest-list-total-badge" class="px-2.5 py-0.5 rounded-full bg-bayou-900 border border-gold-light/40 text-[11px] text-gold-light font-semibold">
+                                0 fam/inv · 0 lugares
+                            </span>
+                        </div>
+
+                        <div id="table-limit-alert" class="hidden p-2.5 rounded-xl bg-red-950/80 border border-red-400/60 text-xs text-red-200">
+                            <span id="table-limit-alert-text"></span>
+                        </div>
+
+                        <div class="grid grid-cols-1 sm:grid-cols-12 gap-2">
+                            <input type="text" id="gen-guest-name" placeholder="Nombre del invitado o familia"
+                                class="sm:col-span-5 px-3 py-2 rounded-xl bg-bayou-900 border border-gold-light/40 text-xs text-white placeholder-sage-200/60 outline-none focus:border-gold-light">
+                            <input type="tel" id="gen-guest-phone" placeholder="Teléfono (10 dígitos)"
+                                class="sm:col-span-3 px-3 py-2 rounded-xl bg-bayou-900 border border-gold-light/40 text-xs text-white placeholder-sage-200/60 outline-none focus:border-gold-light">
+                            <select id="gen-guest-table"
+                                class="sm:col-span-2 px-2 py-2 rounded-xl bg-bayou-900 border border-gold-light/40 text-xs text-white outline-none focus:border-gold-light"></select>
+                            <select id="gen-guest-passes"
+                                class="sm:col-span-2 px-2 py-2 rounded-xl bg-bayou-900 border border-gold-light/40 text-xs text-white outline-none focus:border-gold-light">
+                                <option value="1">1 Pase</option>
+                                <option value="2" selected>2 Pases</option>
+                                <option value="3">3 Pases</option>
+                                <option value="4">4 Pases</option>
+                                <option value="5">5 Pases</option>
+                                <option value="6">6 Pases</option>
+                            </select>
+                        </div>
+
+                        <div class="flex flex-wrap items-center gap-2">
+                            <button type="button" id="add-guest-list-btn"
+                                class="flex-1 min-w-[150px] py-2 px-3 rounded-xl bg-gradient-to-r from-gold-light via-gold to-gold-light text-bayou-950 text-xs uppercase tracking-wider font-bold hover:brightness-105 cursor-pointer flex items-center justify-center gap-1.5">
+                                <i class="fa-solid fa-user-plus"></i> Agregar Invitado
+                            </button>
+                            <button type="button" id="cancel-edit-guest-btn"
+                                class="hidden py-2 px-3 rounded-xl bg-bayou-900 hover:bg-bayou-800 border border-amber-300/60 text-xs text-amber-200 font-semibold cursor-pointer">
+                                Cancelar
+                            </button>
+                            <button type="button" id="toggle-manage-tables-btn"
+                                class="py-2 px-3 rounded-xl bg-bayou-900 hover:bg-bayou-800 border border-gold-light/40 text-xs text-gold-light font-semibold cursor-pointer">
+                                <i class="fa-solid fa-chair"></i> Mesas
+                            </button>
+                            <button type="button" id="toggle-bulk-import-btn"
+                                class="py-2 px-3 rounded-xl bg-bayou-900 hover:bg-bayou-800 border border-gold-light/40 text-xs text-gold-light font-semibold cursor-pointer">
+                                <i class="fa-solid fa-list-check"></i> Pegar Lista
+                            </button>
+                        </div>
+
+                        <!-- Administrar mesas -->
+                        <div id="manage-tables-box" class="hidden p-3 rounded-xl bg-bayou-900/90 border border-gold-light/30 space-y-2.5">
+                            <div class="flex gap-2">
+                                <input type="text" id="new-table-name-input" placeholder="Nueva mesa (ej. Mesa 24)"
+                                    class="flex-1 px-3 py-1.5 rounded-lg bg-bayou-950 border border-gold-light/40 text-xs text-white outline-none">
+                                <button type="button" id="add-new-table-btn"
+                                    class="px-3 py-1.5 rounded-lg bg-gold text-bayou-950 text-xs font-bold cursor-pointer">
+                                    Añadir
+                                </button>
+                            </div>
+                            <div id="tables-chips-container" class="flex flex-wrap gap-1.5 max-h-24 overflow-y-auto"></div>
+                        </div>
+
+                        <!-- Importación rápida -->
+                        <div id="bulk-import-box" class="hidden p-3 rounded-xl bg-bayou-900/90 border border-gold-light/30 space-y-2">
+                            <p class="text-[11px] text-sage-200">Un invitado por línea: <code class="text-gold-light">Nombre, Teléfono, Pases, Mesa</code></p>
+                            <textarea id="bulk-guests-textarea" rows="3" placeholder="Familia Pérez, 5512345678, 3, Mesa 2"
+                                class="w-full p-2.5 rounded-lg bg-bayou-950 border border-gold-light/40 text-xs text-white outline-none resize-none"></textarea>
+                            <div class="flex justify-between items-center gap-2">
+                                <button type="button" id="reset-default-excel-btn"
+                                    class="text-[11px] text-sage-200 underline hover:text-gold-light cursor-pointer">
+                                    Restaurar lista base
+                                </button>
+                                <button type="button" id="process-bulk-guests-btn"
+                                    class="px-3.5 py-1.5 rounded-lg bg-gold text-bayou-950 text-xs font-bold cursor-pointer">
+                                    Importar lista
+                                </button>
+                            </div>
+                        </div>
+
+                        <!-- Filtros de lista -->
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
+                            <input type="text" id="filter-guest-search" placeholder="Buscar invitado o teléfono..."
+                                class="px-3 py-1.5 rounded-xl bg-bayou-900 border border-gold-light/35 text-xs text-white placeholder-sage-200/60 outline-none">
+                            <select id="filter-guest-table"
+                                class="px-3 py-1.5 rounded-xl bg-bayou-900 border border-gold-light/35 text-xs text-white outline-none"></select>
+                        </div>
+                        <div class="flex items-center justify-between text-[11px] text-sage-200 px-0.5">
+                            <span id="guest-filter-summary">Mostrando todas las mesas</span>
+                            <button type="button" id="reset-guest-filters-btn" class="hidden underline text-gold-light hover:text-gold-bright-foil cursor-pointer">
+                                Ver todas las mesas
+                            </button>
+                        </div>
+
+                        <!-- Lista de invitados -->
+                        <div id="invited-guests-list" class="max-h-56 overflow-y-auto divide-y divide-gold-light/15 rounded-xl bg-bayou-900/65 border border-gold-light/25"></div>
+                    </div>
+
+                    <!-- Contadores de respuestas -->
+                    <div class="grid grid-cols-3 gap-2.5 text-center">
+                        <div class="p-3 rounded-2xl bg-bayou-950/80 border border-gold-light/40">
+                            <span id="stat-total" class="block font-deco text-xl font-bold text-gold-light">0</span>
+                            <span class="text-[10px] uppercase tracking-wider text-sage-200">Respuestas</span>
+                        </div>
+                        <div class="p-3 rounded-2xl bg-bayou-950/80 border border-gold-light/40">
+                            <span id="stat-confirmed" class="block font-deco text-xl font-bold text-emerald-300">0</span>
+                            <span class="text-[10px] uppercase tracking-wider text-sage-200">Boletos Conf.</span>
+                        </div>
+                        <div class="p-3 rounded-2xl bg-bayou-950/80 border border-gold-light/40">
+                            <span id="stat-declined" class="block font-deco text-xl font-bold text-red-300">0</span>
+                            <span class="text-[10px] uppercase tracking-wider text-sage-200">No Asistirán</span>
+                        </div>
+                    </div>
+
+                    <!-- Descargar Excel -->
+                    <button type="button" id="download-excel-btn"
+                        class="w-full py-3 px-4 rounded-xl bg-gradient-to-r from-gold-light via-gold to-gold-light text-bayou-950 text-xs uppercase tracking-wider font-bold shadow-lg hover:brightness-105 cursor-pointer flex items-center justify-center gap-2">
+                        <i class="fa-solid fa-file-excel text-sm"></i>
+                        <span>Descargar Excel (Lista_Invitados_XV_Aimee_Sarai.xlsx)</span>
+                    </button>
+
+                    <!-- Tabla de respuestas en vivo -->
+                    <div class="overflow-x-auto rounded-2xl border border-gold-light/35 bg-bayou-950/75">
+                        <table class="w-full text-left border-collapse text-xs">
+                            <thead>
+                                <tr class="border-b border-gold-light/30 text-gold-light uppercase text-[10px] tracking-wider">
+                                    <th class="py-2.5 px-3">Invitado</th>
+                                    <th class="py-2.5 px-3">Pases</th>
+                                    <th class="py-2.5 px-3">Mensaje</th>
+                                </tr>
+                            </thead>
+                            <tbody id="rsvp-table-body" class="divide-y divide-gold-light/15">
+                                <tr><td colspan="3" class="py-6 text-center text-sage-200 italic">Aún no hay respuestas registradas.</td></tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Notificación tipo toast -->
+    <div id="toast-notification" class="fixed top-5 left-1/2 -translate-x-1/2 z-[10000] bg-bayou-950 text-gold-light px-5 py-3 rounded-full shadow-2xl border border-gold-light text-xs sm:text-sm flex items-center gap-2.5 opacity-0 pointer-events-none transition-all duration-300 -translate-y-4">
+        <i class="fa-solid fa-sparkles text-firefly"></i>
+        <span id="toast-message">Acción completada</span>
+    </div>
+
+    <!-- 2. CONTENIDO PRINCIPAL -->
+    <main id="main-invitation" class="max-w-lg mx-auto min-h-screen bg-bayou-900/95 backdrop-blur-xl bayou-card-frame relative overflow-hidden sm:my-8 sm:rounded-[2.5rem] border-2 border-gold-light/80">
+        <div class="m-3 sm:m-4 border border-gold-light/55 rounded-[2rem] relative overflow-hidden">
+            <div class="absolute bottom-3 left-3 w-6 h-6 border-b-2 border-l-2 border-gold-light/80 rounded-bl-lg pointer-events-none z-20"></div>
+            <div class="absolute bottom-3 right-3 w-6 h-6 border-b-2 border-r-2 border-gold-light/80 rounded-br-lg pointer-events-none z-20"></div>
+
+            <section class="relative pt-6 pb-6 px-6 sm:px-8 text-center overflow-hidden">
+                <p class="font-curl text-5xl sm:text-6xl text-gold-bright-foil leading-tight mb-5 px-2">Mis XV Años</p>
+                <div class="relative max-w-[300px] sm:max-w-[310px] mx-auto mb-6 group">
+                    <div id="photo-1-frame" class="aspect-[3/4] w-full rounded-2xl overflow-hidden border-2 border-gold-light/85 bg-bayou-950/75 shadow-[0_18px_45px_rgba(38,58,24,0.45)] relative flex flex-col items-center justify-center">
+                        <img id="photo-1-img" src="https://i.postimg.cc/NMXDJZ5b/Whats-App-Image-2026-11-17-at-10-48-35-PM.jpg" alt="Fotografía XV Años Aimee Sarai"
+                             onload="document.getElementById('photo-1-fallback').classList.add('hidden')"
+                             onerror="if (!this.dataset.triedAlt) { this.dataset.triedAlt = 'true'; this.src = './foto1.jpg'; } else { this.classList.add('hidden'); }"
+                             class="w-full h-full object-cover object-top relative z-10">
+                        <div id="photo-1-fallback" class="absolute inset-0 flex flex-col items-center justify-center p-6 text-center pointer-events-none">
+                            <p class="font-curl text-3xl text-gold-foil">Aimee Sarai</p>
+                            <p class="font-serif italic text-xs text-sage-200 mt-1">Mis XV Años · 06 de Marzo 2027</p>
+                        </div>
+                    </div>
+                </div>
+
+                <h1 class="font-curl text-5xl sm:text-7xl text-gold-bright-foil leading-tight py-1 mb-5 px-2">Aimee Sarai</h1>
+
+                <div class="max-w-sm mx-auto px-5 py-6 rounded-2xl bg-bayou-950/80 border border-gold-light/40 space-y-3">
+                    <p class="font-serif italic text-base sm:text-lg text-white leading-relaxed">Con la bendición de Dios y el amor de mi madre:</p>
+                    <p class="font-serif text-xl sm:text-2xl font-bold text-gold-light tracking-wide">Susana Romero Cabrera</p>
+                    <div class="w-24 h-px bg-gradient-to-r from-transparent via-gold-light/70 to-transparent mx-auto my-2"></div>
+                    <p class="font-serif italic text-base sm:text-lg text-white leading-relaxed">En compañía de mis padrinos:</p>
+                    <div class="space-y-0.5">
+                        <p class="font-serif text-xl sm:text-2xl font-bold text-gold-light tracking-wide">Claudia A. Romero Cabrera</p>
+                        <p class="font-curl text-2xl text-white leading-none py-0.5">y</p>
+                        <p class="font-serif text-xl sm:text-2xl font-bold text-gold-light tracking-wide">J. Humberto Cabañas Mora</p>
+                    </div>
+                    <p class="font-serif italic text-base sm:text-lg text-white leading-relaxed pt-2">les invito cordialmente a celebrar con nosotros el día</p>
+                </div>
+            </section>
+
+            <!-- FECHA Y RECEPCIÓN -->
+            <section class="py-7 px-6 sm:px-8 text-center border-t border-gold-light/25 reveal">
+                <div class="max-w-sm mx-auto px-4 py-5 rounded-2xl bg-bayou-950/80 border border-gold-light/40">
+                    <div class="flex items-center justify-center gap-3 sm:gap-5">
+                        <span class="font-sans text-xs sm:text-sm uppercase tracking-[0.22em] font-bold text-white border-y border-gold-light/60 py-1.5 px-2.5">Sábado</span>
+                        <span class="font-deco text-5xl sm:text-6xl font-bold text-gold-bright-foil leading-none">6</span>
+                        <span class="font-sans text-xs sm:text-sm uppercase tracking-[0.22em] font-bold text-white border-y border-gold-light/60 py-1.5 px-2.5">Marzo</span>
+                    </div>
+                    <p class="font-deco text-lg sm:text-xl tracking-[0.35em] text-gold-light font-bold mt-2">2027</p>
+                </div>
+
+                <div class="mt-6 max-w-sm mx-auto px-4 py-5 rounded-2xl bg-bayou-950/80 border border-gold-light/40 space-y-1.5">
+                    <p class="font-deco uppercase tracking-[0.26em] text-sm font-bold text-gold-light">Recepción</p>
+                    <p class="font-serif text-xl sm:text-2xl font-bold text-white">19:45 hrs</p>
+                    <p class="font-serif text-lg sm:text-xl font-bold text-white tracking-wide uppercase pt-1">Salón Royal Krystal</p>
+                    <div class="pt-3">
+                        <a href="https://www.google.com/maps/search/?api=1&query=Sal%C3%B3n+Royal+Krystal+Av.+Central+24-1+Ecatepec"
+                           target="_blank" rel="noopener noreferrer"
+                           class="inline-flex items-center justify-center gap-2 px-8 py-2.5 rounded-md bg-gradient-to-r from-gold-light via-gold to-gold-light text-bayou-950 border border-gold-light/80 font-sans text-xs uppercase tracking-[0.22em] font-bold shadow-[0_6px_20px_rgba(32,48,33,0.35)] hover:brightness-105 transition-all">
+                            <i class="fa-solid fa-location-dot"></i> VER UBICACIÓN
+                        </a>
+                    </div>
+                </div>
+
+                <div class="mt-5 max-w-sm mx-auto rounded-2xl overflow-hidden border border-gold-light/50 shadow-lg bg-bayou-950">
+                    <iframe
+                        title="Mapa de ubicación Salón Royal Krystal"
+                        src="https://www.google.com/maps?q=Sal%C3%B3n+Royal+Krystal+Av.+Central+24-1+Ecatepec+de+Morelos&output=embed"
+                        class="w-full h-56 border-0 block"
+                        loading="lazy"
+                        referrerpolicy="no-referrer-when-downgrade">
+                    </iframe>
+                </div>
+            </section>
+
+            <!-- CUENTA REGRESIVA -->
+            <section class="py-7 px-6 sm:px-8 text-center border-t border-gold-light/25 reveal">
+                <p id="countdown-subtitle" class="font-deco uppercase tracking-[0.22em] text-xs text-gold-light font-bold mb-1">Falta muy poco</p>
+                <h2 id="countdown-title" class="font-serif text-2xl font-bold text-white mb-4">Cuenta Regresiva</h2>
+                <div class="grid grid-cols-4 gap-2 max-w-xs mx-auto">
+                    <div class="bg-bayou-950/85 backdrop-blur-sm rounded-xl p-2.5 border border-gold-light/50 shadow-md">
+                        <span id="cd-days" class="block font-deco text-xl sm:text-2xl font-bold text-gold-light">00</span>
+                        <span class="text-[11px] uppercase tracking-wider text-sage-100 font-medium block mt-0.5">Días</span>
+                    </div>
+                    <div class="bg-bayou-950/85 backdrop-blur-sm rounded-xl p-2.5 border border-gold-light/50 shadow-md">
+                        <span id="cd-hours" class="block font-deco text-xl sm:text-2xl font-bold text-gold-light">00</span>
+                        <span class="text-[11px] uppercase tracking-wider text-sage-100 font-medium block mt-0.5">Horas</span>
+                    </div>
+                    <div class="bg-bayou-950/85 backdrop-blur-sm rounded-xl p-2.5 border border-gold-light/50 shadow-md">
+                        <span id="cd-minutes" class="block font-deco text-xl sm:text-2xl font-bold text-gold-light">00</span>
+                        <span class="text-[11px] uppercase tracking-wider text-sage-100 font-medium block mt-0.5">Min</span>
+                    </div>
+                    <div class="bg-bayou-950/85 backdrop-blur-sm rounded-xl p-2.5 border border-gold-light/50 shadow-md">
+                        <span id="cd-seconds" class="block font-deco text-xl sm:text-2xl font-bold text-firefly">00</span>
+                        <span class="text-[11px] uppercase tracking-wider text-sage-100 font-medium block mt-0.5">Seg</span>
+                    </div>
+                </div>
+            </section>
+
+            <!-- MESA DE REGALOS -->
+            <section id="gifts-section" class="py-7 px-6 sm:px-8 text-center border-t border-gold-light/25 reveal">
+                <div class="max-w-sm mx-auto space-y-4">
+                    <div class="text-gold-light text-2xl">
+                        <i class="fa-solid fa-gift"></i>
+                    </div>
+                    <h2 class="font-deco uppercase tracking-[0.22em] text-base sm:text-lg font-bold text-gold-light">Mesa de Regalos</h2>
+                    <p class="font-serif italic text-base sm:text-lg text-sage-100 leading-relaxed px-2">
+                        Tu presencia es mi mejor regalo, pero si deseas tener un detalle conmigo te comparto estas opciones:
+                    </p>
+
+                    <div class="grid grid-cols-2 gap-3 text-center">
+                        <div class="p-4 rounded-2xl bg-bayou-950/80 border border-gold-light/45 flex flex-col justify-between space-y-3">
+                            <div>
+                                <p class="font-deco uppercase tracking-[0.14em] text-sm font-bold text-gold-light">Liverpool</p>
+                                <p class="font-serif text-xs text-sage-200 mt-1">Evento:</p>
+                                <p id="liverpool-event-code" class="font-serif text-lg font-bold text-white tracking-wider mt-0.5">60083843</p>
+                            </div>
+                            <div class="flex items-center justify-center gap-1.5">
+                                <a href="https://mesaderegalos.liverpool.com.mx/milistaderegalos/60083843" target="_blank" rel="noopener noreferrer"
+                                   class="flex-1 py-2 px-2 rounded-lg bg-bayou-800/90 hover:bg-bayou-700 border border-gold-light/50 text-[10px] font-bold uppercase tracking-wider text-white transition-colors">
+                                    <i class="fa-solid fa-gift mr-0.5 text-gold-light"></i> VER LISTA
+                                </a>
+                                <button type="button" id="copy-liverpool-btn" title="Copiar número de evento"
+                                    class="w-8 h-8 rounded-lg bg-bayou-800/90 hover:bg-bayou-700 border border-gold-light/50 text-gold-light flex items-center justify-center cursor-pointer transition-colors">
+                                    <i class="fa-regular fa-copy text-xs"></i>
+                                </button>
+                            </div>
+                        </div>
+
+                        <div class="p-4 rounded-2xl bg-bayou-950/80 border border-gold-light/45 flex flex-col justify-between space-y-3">
+                            <div>
+                                <p class="font-deco uppercase tracking-[0.14em] text-sm font-bold text-gold-light">Amazon</p>
+                                <p class="font-serif text-xs text-sage-200 mt-1">Lista de Deseos:</p>
+                                <p class="font-serif text-base font-bold text-white mt-0.5 leading-tight">XV Aimee Sarai</p>
+                            </div>
+                            <a href="https://www.amazon.com.mx/registries/gl/guest-view/10EY8HA38TP34?ref_=cm_sw_r_mwn_ggr-subnav-share_SXF05FMPGFENM1HE259X&language=en-US" target="_blank" rel="noopener noreferrer"
+                               class="w-full py-2 px-2 rounded-lg bg-bayou-800/90 hover:bg-bayou-700 border border-gold-light/50 text-[10px] font-bold uppercase tracking-wider text-white transition-colors">
+                                <i class="fa-solid fa-gift mr-0.5 text-gold-light"></i> VER LISTA
+                            </a>
+                        </div>
+                    </div>
+
+                    <div class="p-4 rounded-2xl bg-bayou-950/80 border border-gold-light/45 space-y-1.5">
+                        <p class="font-deco uppercase tracking-[0.2em] text-sm font-bold text-gold-light flex items-center justify-center gap-2">
+                            <i class="fa-solid fa-envelope-open-text"></i>
+                            <span>Lluvia de Sobres</span>
+                        </p>
+                        <p class="font-serif italic text-sm sm:text-base text-sage-100 leading-relaxed">
+                            Si deseas obsequiarme un detalle en efectivo, contaremos con un buzón especial en la mesa de honor. ¡Muchas gracias!
+                        </p>
+                    </div>
+                </div>
+            </section>
+
+            <!-- VESTIMENTA DE ETIQUETA -->
+            <section class="py-6 px-6 sm:px-8 text-center border-t border-gold-light/25 reveal">
+                <div class="max-w-sm mx-auto px-5 py-6 rounded-2xl bg-bayou-950/80 border border-gold-light/45 space-y-2.5">
+                    <div class="text-gold-light text-xl">
+                        <i class="fa-solid fa-user-tie"></i>
+                    </div>
+                    <p class="font-deco uppercase tracking-[0.22em] text-base font-bold text-gold-light">Vestimenta</p>
+                    <p class="font-sans uppercase tracking-[0.2em] text-xs font-bold text-white">De Etiqueta</p>
+                    <p class="font-serif italic text-base text-sage-100 leading-relaxed pt-1">
+                        Agradecemos su amable consideración al reservar los tonos <span class="underline text-gold-light">verde</span> (en cualquiera de sus tonalidades), <span class="underline text-gold-light">dorado</span> y <span class="underline text-gold-light">lila</span> para nuestra quinceañera y su cortejo.
+                    </p>
+                </div>
+            </section>
+
+            <!-- CONFIRMACIÓN Y CIERRE -->
+            <section id="rsvp-section" class="py-8 px-6 sm:px-8 border-t border-gold-light/25 reveal">
+                <div class="text-center mb-5 space-y-1">
+                    <div class="text-gold-light text-2xl mb-1">
+                        <i class="fa-brands fa-whatsapp"></i>
+                    </div>
+                    <h2 class="font-deco uppercase tracking-[0.22em] text-base sm:text-lg font-bold text-gold-light">Confirmación</h2>
+                    <p class="font-sans uppercase tracking-[0.18em] text-xs font-bold text-white">Por favor confirma tu asistencia</p>
+                </div>
+
+                <div id="vip-ticket-card" class="hidden max-w-sm mx-auto mb-8 relative bg-bayou-950/95 border-2 border-gold-light/85 rounded-2xl p-6 text-center shadow-[0_18px_45px_rgba(24,38,20,0.55)] overflow-hidden">
+                    <div class="border border-gold-light/40 rounded-xl py-5 px-4 relative">
+                        <h3 id="vip-guest-display" class="font-serif italic text-2xl sm:text-3xl font-bold text-white leading-snug mb-2">Invitado Especial</h3>
+                        <p class="font-serif italic text-sm text-sage-100">Pases Asignados</p>
+                        <p id="vip-passes-display" class="font-deco text-5xl sm:text-6xl font-bold text-gold-bright-foil my-1 leading-none">2</p>
+                        <div class="w-24 h-px bg-gradient-to-r from-transparent via-gold-light/60 to-transparent mx-auto my-3"></div>
+                        <p class="font-sans text-xs uppercase tracking-[0.2em] text-sage-100 leading-relaxed">Muestra esta pantalla al llegar</p>
+                    </div>
+                </div>
+
+                <form id="rsvp-form" class="max-w-sm mx-auto bg-bayou-950/85 backdrop-blur-sm rounded-2xl p-5 sm:p-6 border border-gold-light/50 shadow-xl space-y-4">
+                    <div>
+                        <label for="guest-name" class="block text-xs uppercase tracking-wider font-semibold text-gold-light mb-1.5">Nombre del Invitado o Familia *</label>
+                        <input type="text" id="guest-name" required placeholder="Ej. Familia Romero / Sofía Martínez"
+                            class="w-full px-3.5 py-2.5 rounded-lg bg-bayou-900/95 border border-gold-light/50 text-white placeholder-sage-200/75 focus:border-gold-light outline-none text-sm">
+                    </div>
+
+                    <div>
+                        <label class="block text-xs uppercase tracking-wider font-semibold text-gold-light mb-1.5">¿Asistirás? *</label>
+                        <div class="grid grid-cols-2 gap-2.5">
+                            <label class="cursor-pointer">
+                                <input type="radio" name="attendance" value="si" checked class="peer sr-only">
+                                <div class="p-2.5 rounded-lg border border-gold-light/50 bg-bayou-900/90 text-center text-xs sm:text-sm font-medium text-sage-100 peer-checked:bg-bayou-700 peer-checked:border-gold-light peer-checked:text-white peer-checked:font-bold transition-all">Sí asistiré</div>
+                            </label>
+                            <label class="cursor-pointer">
+                                <input type="radio" name="attendance" value="no" class="peer sr-only">
+                                <div class="p-2.5 rounded-lg border border-gold-light/50 bg-bayou-900/90 text-center text-xs sm:text-sm font-medium text-sage-100 peer-checked:bg-red-900/75 peer-checked:border-red-200 peer-checked:text-white peer-checked:font-bold transition-all">No podré asistir</div>
+                            </label>
+                        </div>
+                    </div>
+
+                    <div id="passes-selector-wrapper">
+                        <div class="flex items-center justify-between gap-2 mb-1.5">
+                            <label for="guest-passes" class="block text-xs uppercase tracking-wider font-semibold text-gold-light">¿Cuántos pases utilizarás? *</label>
+                            <span id="assigned-passes-hint" class="hidden text-xs text-firefly font-semibold shrink-0">De 2 asignados</span>
+                        </div>
+                        <select id="guest-passes" class="w-full px-3.5 py-2.5 rounded-lg bg-bayou-900/95 border border-gold-light/50 text-white focus:border-gold-light outline-none text-sm font-medium">
+                            <option value="1">1 Pase</option>
+                            <option value="2" selected>2 Pases</option>
+                            <option value="3">3 Pases</option>
+                            <option value="4">4 Pases</option>
+                            <option value="5">5 Pases</option>
+                            <option value="6">6 Pases</option>
+                        </select>
+                    </div>
+
+                    <div>
+                        <label for="guest-message" class="block text-xs uppercase tracking-wider font-semibold text-gold-light mb-1.5">Mensaje para Aimee Sarai (Opcional)</label>
+                        <textarea id="guest-message" rows="2" placeholder="Tus buenos deseos..."
+                            class="w-full px-3.5 py-2.5 rounded-lg bg-bayou-900/95 border border-gold-light/50 text-white placeholder-sage-200/75 focus:border-gold-light outline-none text-sm resize-none"></textarea>
+                    </div>
+
+                    <button type="submit"
+                        class="w-full py-3 px-6 rounded-md bg-gradient-to-r from-gold-light via-gold to-gold-light text-bayou-950 font-sans text-xs uppercase tracking-[0.22em] font-bold shadow-[0_6px_20px_rgba(58,72,54,0.35)] hover:brightness-105 transition-all cursor-pointer">
+                        ENVIAR
+                    </button>
+                </form>
+
+                <div id="digital-pass-card" class="hidden max-w-sm mx-auto mt-5 bg-gradient-to-br from-bayou-800 via-bayou-900 to-bayou-950 rounded-2xl p-6 border-2 border-gold-light shadow-2xl text-center">
+                    <div class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-bayou-950/80 border border-gold-light/60 text-firefly text-xs font-semibold mb-2">
+                        <i class="fa-solid fa-circle-check"></i>
+                        <span id="pass-status-badge">¡Asistencia Confirmada!</span>
+                    </div>
+                    <h3 class="font-curl text-4xl text-gold-foil">Pase de Acceso</h3>
+                    <div class="bg-bayou-950/85 rounded-xl p-4 border border-dashed border-gold-light/80 mb-4">
+                        <p class="text-[10px] text-sage-200 uppercase tracking-widest">Invitado(s)</p>
+                        <p id="pass-guest-name" class="font-serif text-xl font-bold text-white mt-0.5">Invitado</p>
+                        <div class="flex justify-center items-center gap-5 pt-3 mt-3 border-t border-gold-light/30 text-xs">
+                            <div><span class="text-sage-200 block">Pases</span><strong id="pass-guest-count" class="text-firefly text-sm">2</strong></div>
+                            <div class="h-6 w-px bg-gold-light/40"></div>
+                            <div><span class="text-sage-200 block">Fecha</span><strong class="text-white">06 Mar 2027</strong></div>
+                            <div class="h-6 w-px bg-gold-light/40"></div>
+                            <div><span class="text-sage-200 block">Hora</span><strong class="text-firefly">19:45 hrs</strong></div>
+                        </div>
+                    </div>
+                    <a id="whatsapp-confirm-link" href="#" target="_blank" rel="noopener noreferrer"
+                       class="inline-flex items-center justify-center gap-2 w-full py-3 px-5 rounded-md bg-[#25D366] hover:bg-[#20bd5a] text-white text-xs uppercase tracking-widest font-bold shadow-lg transition-colors">
+                        <i class="fa-brands fa-whatsapp text-base"></i> Enviar por WhatsApp
+                    </a>
+                    <button type="button" id="edit-rsvp-btn" class="mt-3 text-xs text-sage-200 underline hover:text-gold-light cursor-pointer">Editar confirmación</button>
+                </div>
+
+                <div class="mt-10 text-center space-y-4 pb-2">
+                    <p class="font-curl text-4xl sm:text-5xl text-gold-bright-foil leading-snug">
+                        Esperamos contar<br>con su presencia
+                    </p>
+                    <div class="flex items-center justify-center gap-3 max-w-[200px] mx-auto">
+                        <span class="h-px flex-1 bg-gold-light/60"></span>
+                        <i class="fa-solid fa-gem text-xs text-gold-light"></i>
+                        <span class="h-px flex-1 bg-gold-light/60"></span>
+                    </div>
+                </div>
+            </section>
+        </div>
+    </main>
+
+    <script>
+        /* Configuración central del evento y sincronización */
+        const EVENT_CONFIG = {
+            quinceanera: "Aimee Sarai",
+            publicSiteUrl: "https://mis-xv-aimee.github.io/invitacion",
+            whatsappNumber: "",
+            googleSheetsWebhook: "https://script.google.com/macros/s/AKfycbwzZK1Itzy--3s8uzR9NWD0WsRCFLIGMAe1UoyNY1a3F_bZJJEkqTE85SVycGlwbPOWlg/exec",
+            hostPin: "2027"
+        };
+
+        // Normaliza nombres para relacionar listas de invitados con confirmaciones recibidas
+        function normalizeGuestKey(str) {
+            return String(str ?? '')
+                .normalize('NFD')
+                .replace(/[\u0300-\u036f]/g, '')
+                .replace(/\b(y\s+acompanante|y\s+acompañante|y\s+familia|y\s+fam\.?)\b/gi, '')
+                .replace(/\bjes+ica\b/gi, 'jessica')
+                .replace(/[^a-zA-Z0-9\s]/g, ' ')
+                .replace(/\s+/g, ' ')
+                .trim()
+                .toLowerCase();
+        }
+
+        // Deduplica confirmaciones conservando la más reciente por invitado
+        function deduplicateRsvpRecords(records) {
+            if (!Array.isArray(records)) return [];
+            const map = new Map();
+            records.forEach(r => {
+                if (!r || !r.nombre) return;
+                const key = normalizeGuestKey(r.nombre) || r.nombre.trim().toLowerCase();
+                map.set(key, r);
+            });
+            return Array.from(map.values());
+        }
+
+        let rsvpRecords = [];
+        let deletedGuestKeys = new Set();
+        let localCacheCleared = false;
+
+        try {
+            const savedClearedFlag = localStorage.getItem('aimee_xv_cache_cleared_v1');
+            if (savedClearedFlag === 'true') localCacheCleared = true;
+            const savedDeleted = localStorage.getItem('aimee_xv_deleted_rsvp_keys_v1');
+            if (savedDeleted) {
+                const parsedDel = JSON.parse(savedDeleted);
+                if (Array.isArray(parsedDel)) deletedGuestKeys = new Set(parsedDel);
+            }
+        } catch (e) {
+            console.warn('No se pudo leer configuración local:', e);
+        }
+
+        function markGuestAsDeleted(name) {
+            const k = normalizeGuestKey(name) || String(name || '').trim().toLowerCase();
+            if (!k) return;
+            deletedGuestKeys.add(k);
+            try {
+                localStorage.setItem('aimee_xv_deleted_rsvp_keys_v1', JSON.stringify(Array.from(deletedGuestKeys)));
+            } catch (e) {}
+        }
+
+        function unmarkGuestAsDeleted(name) {
+            const k = normalizeGuestKey(name) || String(name || '').trim().toLowerCase();
+            if (!k) return;
+            deletedGuestKeys.delete(k);
+            try {
+                localStorage.setItem('aimee_xv_deleted_rsvp_keys_v1', JSON.stringify(Array.from(deletedGuestKeys)));
+            } catch (e) {}
+        }
+
+        function isGuestDeleted(name) {
+            const k = normalizeGuestKey(name) || String(name || '').trim().toLowerCase();
+            return k ? deletedGuestKeys.has(k) : false;
+        }
+
+        function isTestRecord(record) {
+            if (!record) return false;
+            const normName = normalizeGuestKey(record.nombre || '');
+            const normMsg = String(record.mensaje || '').toLowerCase();
+            if (/^prueba(\s*\d+)?$/i.test(normName)) return true;
+            if (normMsg.includes('esto es una prueba')) return true;
+            return false;
+        }
+
+        function notifyCloudDeletion(payload) {
+            if (!EVENT_CONFIG.googleSheetsWebhook) return;
+            try {
+                fetch(EVENT_CONFIG.googleSheetsWebhook, {
+                    method: 'POST',
+                    mode: 'no-cors',
+                    keepalive: true,
+                    headers: { 'Content-Type': 'text/plain;charset=UTF-8' },
+                    body: JSON.stringify(payload || {})
+                }).catch(() => {});
+            } catch (e) {}
+        }
+
+        // Control de música de fondo y apertura del sobre
+        const audioPlayer = document.getElementById('evangeline-audio-player');
+        const musicToggleBtn = document.getElementById('music-toggle-btn');
+        const musicIcon = document.getElementById('music-icon');
+        const openBtn = document.getElementById('open-invitation-btn');
+        const envelopeScreen = document.getElementById('envelope-screen');
+        const crownSealWrapper = document.getElementById('crown-seal-wrapper');
+
+        function updateMusicUI(isPlaying) {
+            if (!musicToggleBtn || !musicIcon) return;
+            if (isPlaying) {
+                musicToggleBtn.classList.add('music-active');
+                musicIcon.className = 'fa-solid fa-pause text-sm pointer-events-none';
+            } else {
+                musicToggleBtn.classList.remove('music-active');
+                musicIcon.className = 'fa-solid fa-music text-sm pointer-events-none';
+            }
+        }
+
+        function startMusic() {
+            if (!audioPlayer) return;
+            audioPlayer.volume = 0.85;
+            const playPromise = audioPlayer.play();
+            if (playPromise !== undefined) {
+                playPromise.then(() => updateMusicUI(true)).catch(() => updateMusicUI(false));
+            }
+        }
+
+        if (musicToggleBtn && audioPlayer) {
+            musicToggleBtn.addEventListener('click', (e) => {
+                e.stopPropagation();
+                if (audioPlayer.paused) startMusic();
+                else {
+                    audioPlayer.pause();
+                    updateMusicUI(false);
+                }
+            });
+        }
+
+        if (openBtn && envelopeScreen) {
+            openBtn.addEventListener('click', () => {
+                startMusic();
+                if (crownSealWrapper) {
+                    const ring = document.createElement('span');
+                    ring.className = 'crown-magic-ring';
+                    crownSealWrapper.appendChild(ring);
+                    crownSealWrapper.classList.add('crown-opening-effect');
+                }
+                setTimeout(() => {
+                    envelopeScreen.classList.add('opened');
+                    document.body.classList.remove('envelope-locked');
+                    document.body.classList.add('envelope-unlocked');
+                    window.scrollTo(0, 0);
+                    setTimeout(() => {
+                        envelopeScreen.style.display = 'none';
+                    }, 900);
+                }, 320);
+            });
+        }
+
+        // Cuenta regresiva hacia el 6 de marzo de 2027 a las 19:45 hrs
+        const targetDate = new Date('2027-03-06T19:45:00').getTime();
+        function updateCountdown() {
+            const diff = targetDate - Date.now();
+            if (diff <= 0) return;
+            document.getElementById('cd-days').textContent = String(Math.floor(diff / 86400000)).padStart(2, '0');
+            document.getElementById('cd-hours').textContent = String(Math.floor((diff / 3600000) % 24)).padStart(2, '0');
+            document.getElementById('cd-minutes').textContent = String(Math.floor((diff / 60000) % 60)).padStart(2, '0');
+            document.getElementById('cd-seconds').textContent = String(Math.floor((diff / 1000) % 60)).padStart(2, '0');
+        }
+        updateCountdown();
+        setInterval(updateCountdown, 1000);
+
+        // Revelado suave de secciones al hacer scroll
+        const revealEls = document.querySelectorAll('.reveal');
+        const revealObserver = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) entry.target.classList.add('active');
+            });
+        }, { threshold: 0.12 });
+        revealEls.forEach(el => revealObserver.observe(el));
+
+        // Animación de luciérnagas en canvas
+        const canvas = document.getElementById('fireflies-canvas');
+        if (canvas) {
+            const ctx = canvas.getContext('2d');
+            let fireflies = [];
+            function resizeCanvas() {
+                canvas.width = window.innerWidth;
+                canvas.height = window.innerHeight;
+            }
+            resizeCanvas();
+            window.addEventListener('resize', resizeCanvas);
+            for (let i = 0; i < 28; i++) {
+                fireflies.push({
+                    x: Math.random() * canvas.width,
+                    y: Math.random() * canvas.height,
+                    r: Math.random() * 2 + 1,
+                    vx: (Math.random() - 0.5) * 0.4,
+                    vy: (Math.random() - 0.5) * 0.4,
+                    alpha: Math.random(),
+                    dAlpha: (Math.random() * 0.015 + 0.005) * (Math.random() < 0.5 ? 1 : -1)
+                });
+            }
+            function animateFireflies() {
+                ctx.clearRect(0, 0, canvas.width, canvas.height);
+                fireflies.forEach(f => {
+                    f.x += f.vx;
+                    f.y += f.vy;
+                    f.alpha += f.dAlpha;
+                    if (f.alpha <= 0.15 || f.alpha >= 0.95) f.dAlpha *= -1;
+                    if (f.x < 0) f.x = canvas.width;
+                    if (f.x > canvas.width) f.x = 0;
+                    if (f.y < 0) f.y = canvas.height;
+                    if (f.y > canvas.height) f.y = 0;
+                    const grad = ctx.createRadialGradient(f.x, f.y, 0, f.x, f.y, f.r * 4);
+                    grad.addColorStop(0, `rgba(255, 247, 184, ${f.alpha})`);
+                    grad.addColorStop(1, 'rgba(255, 247, 184, 0)');
+                    ctx.fillStyle = grad;
+                    ctx.beginPath();
+                    ctx.arc(f.x, f.y, f.r * 4, 0, Math.PI * 2);
+                    ctx.fill();
+                });
+                requestAnimationFrame(animateFireflies);
+            }
+            animateFireflies();
+        }
+
+        // Personalización por parámetros URL (?invitado=...&pases=...&mesa=...)
+        const rsvpForm = document.getElementById('rsvp-form');
+        const digitalPassCard = document.getElementById('digital-pass-card');
+        const editRsvpBtn = document.getElementById('edit-rsvp-btn');
+        const guestNameInput = document.getElementById('guest-name');
+        const guestPassesSelect = document.getElementById('guest-passes');
+        const passesSelectorWrapper = document.getElementById('passes-selector-wrapper');
+        const assignedPassesHint = document.getElementById('assigned-passes-hint');
+        const vipTicketCard = document.getElementById('vip-ticket-card');
+
+        const urlParams = new URLSearchParams(window.location.search);
+        const paramInvitado = (urlParams.get('invitado') || urlParams.get('nombre') || '').trim();
+        const paramMesa = (urlParams.get('mesa') || '').trim();
+        const paramPasesRaw = parseInt(urlParams.get('pases') || urlParams.get('boletos') || '0', 10);
+        const assignedPassesLimit = (!isNaN(paramPasesRaw) && paramPasesRaw > 0) ? paramPasesRaw : null;
+
+        function formatGuestDisplayName(rawName, passesCount) {
+            const cleanName = (rawName || '').trim();
+            if (!cleanName) return 'Invitado Especial';
+            const hasFamilySuffix = /\b(y\s+familia|y\s+fam\.?)\b/i.test(cleanName);
+            const hasCompanionSuffix = /\b(y\s+acompañante|y\s+acompanante)\b/i.test(cleanName);
+            if (passesCount && passesCount > 1 && !hasFamilySuffix && !hasCompanionSuffix) {
+                return `${cleanName} y acompañante`;
+            }
+            return cleanName;
+        }
+
+        if (paramInvitado || assignedPassesLimit) {
+            vipTicketCard.classList.remove('hidden');
+            document.getElementById('vip-guest-display').textContent = formatGuestDisplayName(paramInvitado, assignedPassesLimit);
+            document.getElementById('vip-passes-display').textContent = assignedPassesLimit || 2;
+        }
+        if (paramInvitado) {
+            guestNameInput.value = formatGuestDisplayName(paramInvitado, assignedPassesLimit);
+            guestNameInput.readOnly = true;
+            guestNameInput.classList.add('opacity-85', 'cursor-not-allowed');
+        }
+        if (assignedPassesLimit) {
+            guestPassesSelect.innerHTML = '';
+            for (let i = 1; i <= assignedPassesLimit; i++) {
+                const opt = document.createElement('option');
+                opt.value = String(i);
+                opt.textContent = i === 1 ? '1 Pase' : `${i} Pases`;
+                if (i === assignedPassesLimit) opt.selected = true;
+                guestPassesSelect.appendChild(opt);
+            }
+            assignedPassesHint.textContent = `De ${assignedPassesLimit} ${assignedPassesLimit === 1 ? 'asignado' : 'asignados'}`;
+            assignedPassesHint.classList.remove('hidden');
+        }
+
+        document.querySelectorAll('input[name="attendance"]').forEach(radio => {
+            radio.addEventListener('change', () => {
+                if (radio.value === 'no' && radio.checked) {
+                    passesSelectorWrapper.classList.add('opacity-50', 'pointer-events-none');
+                } else {
+                    passesSelectorWrapper.classList.remove('opacity-50', 'pointer-events-none');
+                }
+            });
+        });
+
+        rsvpForm.addEventListener('submit', (e) => {
+            e.preventDefault();
+            const guestName = guestNameInput.value.trim();
+            const attendance = document.querySelector('input[name="attendance"]:checked').value;
+            const selectedPasses = attendance === 'si' ? parseInt(guestPassesSelect.value, 10) : 0;
+            const message = document.getElementById('guest-message').value.trim();
+            if (!guestName) return;
+
+            const statusText = attendance === 'si' ? 'Confirmado' : 'No asistirá';
+            const nowStr = new Date().toLocaleString('es-MX', { dateStyle: 'short', timeStyle: 'short' });
+
+            const record = {
+                fecha: nowStr,
+                nombre: guestName,
+                mesa: paramMesa || '-',
+                asistencia: statusText,
+                asignados: assignedPassesLimit ? String(assignedPassesLimit) : 'Libre',
+                confirmados: selectedPasses,
+                mensaje: message || '-'
+            };
+
+            const matchKey = normalizeGuestKey(guestName) || guestName.trim().toLowerCase();
+            localCacheCleared = false;
+            try { localStorage.removeItem('aimee_xv_cache_cleared_v1'); } catch (err) {}
+            unmarkGuestAsDeleted(guestName);
+
+            const existingIndex = rsvpRecords.findIndex(
+                r => (normalizeGuestKey(r.nombre) || (r.nombre || '').trim().toLowerCase()) === matchKey
+            );
+            if (existingIndex !== -1) rsvpRecords[existingIndex] = record;
+            else rsvpRecords.push(record);
+
+            rsvpRecords = deduplicateRsvpRecords(rsvpRecords);
+            try { localStorage.setItem('aimee_xv_rsvp_records', JSON.stringify(rsvpRecords)); } catch (err) {}
+
+            if (EVENT_CONFIG.googleSheetsWebhook) {
+                fetch(EVENT_CONFIG.googleSheetsWebhook, {
+                    method: 'POST',
+                    mode: 'no-cors',
+                    keepalive: true,
+                    headers: { 'Content-Type': 'text/plain;charset=UTF-8' },
+                    body: JSON.stringify(record)
+                }).catch(() => {});
+            }
+
+            document.getElementById('pass-guest-name').textContent = guestName;
+            document.getElementById('pass-guest-count').textContent = attendance === 'si'
+                ? (assignedPassesLimit ? `${selectedPasses} de ${assignedPassesLimit}` : `${selectedPasses}`)
+                : '0';
+
+            const passesLabel = selectedPasses === 1 ? '1 boleto' : `${selectedPasses} boletos`;
+            const limitNote = assignedPassesLimit ? ` (de ${assignedPassesLimit} asignados)` : '';
+
+            let whatsappText = attendance === 'si'
+                ? `¡Hola! Soy *${guestName}*. Confirmo con mucha alegría mi asistencia a los *XV Años de Aimee Sarai* el *Sábado 6 de Marzo del 2027* a las *19:45 hrs* en el *Salón Royal Krystal*.%0A• Utilizaré: *${passesLabel}*${limitNote}.`
+                : `¡Hola! Soy *${guestName}*. Muchas gracias por la invitación a los *XV Años de Aimee Sarai* (6 de Marzo del 2027), lamentablemente en esta ocasión no podré acompañarles. ¡Les mando un fuerte abrazo!`;
+
+            if (message) whatsappText += `%0A• Mensaje para Aimee: "${message}"`;
+
+            const encodedText = encodeURIComponent(whatsappText).replace(/%250A/g, '%0A');
+            const baseWa = EVENT_CONFIG.whatsappNumber
+                ? `https://wa.me/${EVENT_CONFIG.whatsappNumber}?text=${encodedText}`
+                : `https://api.whatsapp.com/send?text=${encodedText}`;
+            document.getElementById('whatsapp-confirm-link').href = baseWa;
+
+            rsvpForm.classList.add('hidden');
+            digitalPassCard.classList.remove('hidden');
+            showToast('¡Respuesta registrada y lista para WhatsApp!');
+        });
+
+        editRsvpBtn.addEventListener('click', () => {
+            digitalPassCard.classList.add('hidden');
+            rsvpForm.classList.remove('hidden');
+        });
+
+        // Panel de anfitriona, gestión de mesas, invitados, confirmaciones y exportación Excel
+        const hostPanelBtn = document.getElementById('host-panel-btn');
+        const hostModal = document.getElementById('host-modal');
+        const closeHostModal = document.getElementById('close-host-modal');
+        const refreshHostDataBtn = document.getElementById('refresh-host-data-btn');
+        const refreshHostIcon = document.getElementById('refresh-host-icon');
+        const hostPinScreen = document.getElementById('host-pin-screen');
+        const hostDashboardScreen = document.getElementById('host-dashboard-screen');
+        const hostPinInput = document.getElementById('host-pin-input');
+        const unlockHostBtn = document.getElementById('unlock-host-btn');
+        const hostPinError = document.getElementById('host-pin-error');
+        const downloadExcelBtn = document.getElementById('download-excel-btn');
+
+        const DEFAULT_TABLES_LIST = [
+            'Mesa de Honor',
+            ...Array.from({ length: 23 }, (_, idx) => `Mesa ${idx + 1}`),
+            'Extras por acomodar'
+        ];
+
+        let tablesList = [...DEFAULT_TABLES_LIST];
+        try {
+            const savedTables = localStorage.getItem('aimee_xv_tables_list_v3');
+            if (savedTables) tablesList = JSON.parse(savedTables);
+        } catch (e) {}
+
+        const DEFAULT_EXCEL_GUESTS = [
+            { mesa: 'Mesa 1', nombre: 'Patricia Hernández y Familia', pases: 3, telefono: '5610086097', enviado: false },
+            { mesa: 'Mesa 1', nombre: 'Isaías Cabañas y Familia', pases: 4, telefono: '5549089936', enviado: false },
+            { mesa: 'Mesa 1', nombre: 'Gabriela Morales', pases: 1, telefono: '5542393767', enviado: false },
+            { mesa: 'Mesa 1', nombre: 'Jessica Bernabé y acompañante', pases: 2, telefono: '5612922111', enviado: false },
+            { mesa: 'Mesa 2', nombre: 'Jakelin Dzul y Familia', pases: 5, telefono: '5537405377', enviado: false },
+            { mesa: 'Mesa 2', nombre: 'Rosa María Pérez y Familia', pases: 4, telefono: '5539334300', enviado: false },
+            { mesa: 'Mesa 2', nombre: 'Felipe Rodríguez', pases: 1, telefono: '5529593430', enviado: false },
+            { mesa: 'Mesa 3', nombre: 'César Pérez y Familia', pases: 3, telefono: '5545754482', enviado: false },
+            { mesa: 'Mesa 3', nombre: 'Aracely Gaytan y Familia', pases: 2, telefono: '5540921220', enviado: false },
+            { mesa: 'Mesa 3', nombre: 'Rosario Luciano y acompañante', pases: 2, telefono: '5522491594', enviado: false },
+            { mesa: 'Mesa 3', nombre: 'Martha Pérez y Familia', pases: 2, telefono: '5560920430', enviado: false },
+            { mesa: 'Mesa 4', nombre: 'Silvia Vidal y acompañante', pases: 2, telefono: '5529812167', enviado: false },
+            { mesa: 'Mesa 4', nombre: 'América Vidal y acompañante', pases: 2, telefono: '5626589950', enviado: false },
+            { mesa: 'Mesa 4', nombre: 'Derek Vidal y acompañante', pases: 2, telefono: '5626591499', enviado: false },
+            { mesa: 'Mesa 4', nombre: 'Fernando Vidal', pases: 1, telefono: '5620494105', enviado: false },
+            { mesa: 'Mesa 4', nombre: 'María Millán y Familia', pases: 3, telefono: '5530060021', enviado: false },
+            { mesa: 'Mesa 5', nombre: 'Lesly Islas y acompañante', pases: 2, telefono: '5531701775', enviado: false },
+            { mesa: 'Mesa 5', nombre: 'Oswaldo Betrez y acompañante', pases: 2, telefono: '5624841437', enviado: false },
+            { mesa: 'Mesa 5', nombre: 'Vianey Vidal y acompañante', pases: 2, telefono: '5533349006', enviado: false },
+            { mesa: 'Mesa 5', nombre: 'Itzel Zavala y acompañante', pases: 2, telefono: '5537062866', enviado: false },
+            { mesa: 'Mesa 5', nombre: 'Adrián Vidal y acompañante', pases: 2, telefono: '5618692190', enviado: false },
+            { mesa: 'Mesa 6', nombre: 'René Carmona', pases: 1, telefono: '3313515002', enviado: false },
+            { mesa: 'Mesa 6', nombre: 'Víctor Cano', pases: 1, telefono: '5529593430', enviado: false },
+            { mesa: 'Mesa 6', nombre: 'Arce Romero y acompañante', pases: 2, telefono: '5573253217', enviado: false },
+            { mesa: 'Mesa 6', nombre: 'Delia Pérez y acompañante', pases: 2, telefono: '5520610285', enviado: false },
+            { mesa: 'Mesa 6', nombre: 'Lidia González y Familia', pases: 4, telefono: '5520945348', enviado: false },
+            { mesa: 'Mesa 7', nombre: 'Patricia Guerra y acompañante', pases: 2, telefono: '5522122656', enviado: false },
+            { mesa: 'Mesa 7', nombre: 'Patricia Sánchez y acompañante', pases: 2, telefono: '5523204138', enviado: false },
+            { mesa: 'Mesa 7', nombre: 'CHUY YOGA y acompañante', pases: 2, telefono: '5587806005', enviado: false },
+            { mesa: 'Mesa 7', nombre: 'Dominga Cruz y acompañante', pases: 2, telefono: '5591097806', enviado: false },
+            { mesa: 'Mesa 7', nombre: 'Luz María Montiel y acompañante', pases: 2, telefono: '5521365542', enviado: false },
+            { mesa: 'Mesa 8', nombre: 'Dalia Pérez y Familia', pases: 3, telefono: '5541948502', enviado: false },
+            { mesa: 'Mesa 8', nombre: 'Elvira Zavala', pases: 1, telefono: '', enviado: false },
+            { mesa: 'Mesa 8', nombre: 'Maribel Flores y Familia', pases: 3, telefono: '5560556808', enviado: false },
+            { mesa: 'Mesa 8', nombre: 'Aidee Casimiro y Familia', pases: 3, telefono: '5585717063', enviado: false },
+            { mesa: 'Mesa 9', nombre: 'Alberto Osnaya y acompañante', pases: 2, telefono: '5554042377', enviado: false },
+            { mesa: 'Mesa 9', nombre: 'José Luis Rodríguez', pases: 1, telefono: '5575250613', enviado: false },
+            { mesa: 'Mesa 9', nombre: 'Angélica Rosas y Familia', pases: 3, telefono: '5523004470', enviado: false },
+            { mesa: 'Mesa 9', nombre: 'Tío Yoav', pases: 1, telefono: '5540321286', enviado: false },
+            { mesa: 'Mesa 9', nombre: 'Stephany Vega y Familia', pases: 3, telefono: '5548005303', enviado: false },
+            { mesa: 'Mesa 10', nombre: 'Rubén Maqueda y Familia', pases: 5, telefono: '5559396224', enviado: false },
+            { mesa: 'Mesa 10', nombre: 'Liliana Maqueda y Familia', pases: 5, telefono: '5578327538', enviado: false },
+            { mesa: 'Mesa 11', nombre: 'Ángel Hernández y acompañante', pases: 2, telefono: '5553768626', enviado: false },
+            { mesa: 'Mesa 11', nombre: 'Jhonatan Lucero y acompañante', pases: 2, telefono: '5561094602', enviado: false },
+            { mesa: 'Mesa 11', nombre: 'Alicia Vázquez y Familia', pases: 4, telefono: '5614638509', enviado: false },
+            { mesa: 'Mesa 11', nombre: 'Paola Rodríguez y acompañante', pases: 2, telefono: '5523242774', enviado: false },
+            { mesa: 'Mesa 12', nombre: 'Yair Hernández y Familia', pases: 3, telefono: '7774425567', enviado: false },
+            { mesa: 'Mesa 12', nombre: 'Lety Guadarrama y Familia', pases: 3, telefono: '7772328088', enviado: false },
+            { mesa: 'Mesa 12', nombre: 'Antonia y acompañante', pases: 2, telefono: '7771035314', enviado: false },
+            { mesa: 'Mesa 12', nombre: 'Marina González y acompañante', pases: 2, telefono: '5571967931', enviado: false },
+            { mesa: 'Mesa 13', nombre: 'Raúl Maqueda y acompañante', pases: 2, telefono: '', enviado: false },
+            { mesa: 'Mesa 13', nombre: 'Claudia Maqueda y Familia', pases: 5, telefono: '', enviado: false },
+            { mesa: 'Mesa 13', nombre: 'Gloria Salazar y Familia', pases: 3, telefono: '5554072049', enviado: false },
+            { mesa: 'Mesa 14', nombre: 'Manuel Sánchez y Familia', pases: 6, telefono: '2321560075', enviado: false },
+            { mesa: 'Mesa 14', nombre: 'José Luis y acompañante', pases: 2, telefono: '2321015977', enviado: false },
+            { mesa: 'Mesa 14', nombre: 'Margarita Martínez', pases: 1, telefono: '5560143926', enviado: false },
+            { mesa: 'Mesa 14', nombre: 'Lorena', pases: 1, telefono: '5539371490', enviado: false },
+            { mesa: 'Mesa 15', nombre: 'Luis Jorge Barrientos y acompañante', pases: 2, telefono: '4441832286', enviado: false },
+            { mesa: 'Mesa 15', nombre: 'Andoreni y acompañante', pases: 2, telefono: '5569420740', enviado: false },
+            { mesa: 'Mesa 15', nombre: 'Susana Rendón y acompañante', pases: 2, telefono: '5517045360', enviado: false },
+            { mesa: 'Mesa 15', nombre: 'Nereyda Fernández y Familia', pases: 3, telefono: '5514199019', enviado: false },
+            { mesa: 'Mesa 15', nombre: 'Cecilia', pases: 1, telefono: '', enviado: false },
+            { mesa: 'Mesa 16', nombre: 'Cristina Córdova y acompañante', pases: 2, telefono: '5537015972', enviado: false },
+            { mesa: 'Mesa 16', nombre: 'Carlos Frías', pases: 1, telefono: '5533707202', enviado: false },
+            { mesa: 'Mesa 16', nombre: 'Liliana Orozco y Familia', pases: 5, telefono: '5522952422', enviado: false },
+            { mesa: 'Mesa 16', nombre: 'Paola González y acompañante', pases: 2, telefono: '5533478563', enviado: false },
+            { mesa: 'Mesa 17', nombre: 'Alejandra (Adolescente)', pases: 1, telefono: '', enviado: false },
+            { mesa: 'Mesa 17', nombre: 'David (Adolescente)', pases: 1, telefono: '', enviado: false },
+            { mesa: 'Mesa 17', nombre: 'Karla (Adolescente)', pases: 1, telefono: '', enviado: false },
+            { mesa: 'Mesa 17', nombre: 'Mía (Adolescente)', pases: 1, telefono: '', enviado: false },
+            { mesa: 'Mesa 17', nombre: 'Emily (Adolescente)', pases: 1, telefono: '', enviado: false },
+            { mesa: 'Mesa 17', nombre: 'Pamela (Adolescente)', pases: 1, telefono: '', enviado: false },
+            { mesa: 'Mesa 17', nombre: 'Sofía (Adolescente)', pases: 1, telefono: '', enviado: false },
+            { mesa: 'Mesa 17', nombre: 'Hermano (Adolescente)', pases: 1, telefono: '', enviado: false },
+            { mesa: 'Mesa 17', nombre: 'Yoav (Adolescente)', pases: 1, telefono: '5540321286', enviado: false },
+            { mesa: 'Mesa 17', nombre: 'Giovanni (Adolescente)', pases: 1, telefono: '', enviado: false },
+            { mesa: 'Mesa 18', nombre: 'Dilan (Adolescente)', pases: 1, telefono: '5574119129', enviado: false },
+            { mesa: 'Mesa 18', nombre: 'Emil (Adolescente)', pases: 1, telefono: '5619053968', enviado: false },
+            { mesa: 'Mesa 18', nombre: 'Nahomi (Adolescente)', pases: 1, telefono: '5515833374', enviado: false },
+            { mesa: 'Mesa 18', nombre: 'Nancy (Adolescente)', pases: 1, telefono: '', enviado: false },
+            { mesa: 'Mesa 18', nombre: 'Jimena (Adolescente)', pases: 1, telefono: '', enviado: false },
+            { mesa: 'Mesa 18', nombre: 'Alondra (Adolescente)', pases: 1, telefono: '', enviado: false },
+            { mesa: 'Mesa 19', nombre: 'Ernesto Pineda y acompañante', pases: 2, telefono: '5540122951', enviado: false },
+            { mesa: 'Mesa 19', nombre: 'Héctor Pineda y acompañante', pases: 2, telefono: '5545645411', enviado: false },
+            { mesa: 'Mesa 19', nombre: 'Adriana Rivera y acompañante', pases: 2, telefono: '5610146522', enviado: false },
+            { mesa: 'Mesa 19', nombre: 'Carlos Márquez y acompañante', pases: 2, telefono: '5529002579', enviado: false },
+            { mesa: 'Mesa 19', nombre: 'Erika Arellano y acompañante', pases: 2, telefono: '5530310961', enviado: false },
+            { mesa: 'Mesa 20', nombre: 'Marlena Morales y Familia', pases: 3, telefono: '5540613567', enviado: false },
+            { mesa: 'Mesa 20', nombre: 'Julieta Morales y acompañante', pases: 2, telefono: '5527605571', enviado: false },
+            { mesa: 'Mesa 20', nombre: 'Roberto Barajas y acompañante', pases: 2, telefono: '5522963420', enviado: false },
+            { mesa: 'Mesa 20', nombre: 'Francisco Rocha y acompañante', pases: 2, telefono: '5537658550', enviado: false },
+            { mesa: 'Mesa 20', nombre: 'Gloria Ventura y acompañante', pases: 2, telefono: '5537057417', enviado: false },
+            { mesa: 'Mesa 21', nombre: 'Mirna García y Familia', pases: 4, telefono: '5520943164', enviado: false },
+            { mesa: 'Mesa 21', nombre: 'Norma y acompañante', pases: 2, telefono: '5517312258', enviado: false },
+            { mesa: 'Mesa 21', nombre: 'Columba Domínguez y acompañante', pases: 2, telefono: '5575202927', enviado: false },
+            { mesa: 'Mesa 21', nombre: 'Erika Collar y acompañante', pases: 2, telefono: '5530310961', enviado: false },
+            { mesa: 'Mesa 22', nombre: 'Violeta y acompañante', pases: 2, telefono: '5582188285', enviado: false },
+            { mesa: 'Mesa 22', nombre: 'Edgar y acompañante', pases: 2, telefono: '5564291940', enviado: false },
+            { mesa: 'Mesa 22', nombre: 'Ignacia y acompañante', pases: 2, telefono: '5516861294', enviado: false },
+            { mesa: 'Mesa 22', nombre: 'Ivonne y acompañante', pases: 2, telefono: '5516861294', enviado: false },
+            { mesa: 'Mesa 22', nombre: 'Zaida Macoco y acompañante', pases: 2, telefono: '5551055462', enviado: false },
+            { mesa: 'Mesa 23', nombre: 'Elizabeth González y Familia', pases: 4, telefono: '5589717224', enviado: false },
+            { mesa: 'Mesa 23', nombre: 'Lizeth González y acompañante', pases: 2, telefono: '5535193184', enviado: false },
+            { mesa: 'Mesa 23', nombre: 'Luisa González y acompañante', pases: 2, telefono: '5575258953', enviado: false },
+            { mesa: 'Mesa 23', nombre: 'Cristina González y acompañante', pases: 2, telefono: '5524165581', enviado: false },
+            { mesa: 'Extras por acomodar', nombre: 'María del Jesús Sarabia', pases: 1, telefono: '19163356831', enviado: false }
+        ];
+
+        let invitedGuestsList = DEFAULT_EXCEL_GUESTS.map(x => ({ ...x }));
+        try {
+            const savedList = localStorage.getItem('aimee_xv_invited_list_v12');
+            if (savedList) invitedGuestsList = JSON.parse(savedList);
+        } catch (e) {}
+
+        const genGuestNameInput = document.getElementById('gen-guest-name');
+        const genGuestPhoneInput = document.getElementById('gen-guest-phone');
+        const genGuestTableSelect = document.getElementById('gen-guest-table');
+        const genGuestPassesSelect = document.getElementById('gen-guest-passes');
+        const addGuestListBtn = document.getElementById('add-guest-list-btn');
+        const cancelEditGuestBtn = document.getElementById('cancel-edit-guest-btn');
+        const filterGuestSearchInput = document.getElementById('filter-guest-search');
+        const filterGuestTableSelect = document.getElementById('filter-guest-table');
+        const guestFilterSummaryEl = document.getElementById('guest-filter-summary');
+        let editingGuestIndex = -1;
+        const resetGuestFiltersBtn = document.getElementById('reset-guest-filters-btn');
+        const invitedGuestsListEl = document.getElementById('invited-guests-list');
+        const guestListTotalBadge = document.getElementById('guest-list-total-badge');
+        const toggleManageTablesBtn = document.getElementById('toggle-manage-tables-btn');
+        const manageTablesBox = document.getElementById('manage-tables-box');
+        const newTableNameInput = document.getElementById('new-table-name-input');
+        const addNewTableBtn = document.getElementById('add-new-table-btn');
+        const tablesChipsContainer = document.getElementById('tables-chips-container');
+        const toggleBulkImportBtn = document.getElementById('toggle-bulk-import-btn');
+        const bulkImportBox = document.getElementById('bulk-import-box');
+        const bulkGuestsTextarea = document.getElementById('bulk-guests-textarea');
+        const processBulkGuestsBtn = document.getElementById('process-bulk-guests-btn');
+        const resetDefaultExcelBtn = document.getElementById('reset-default-excel-btn');
+        const tableLimitAlert = document.getElementById('table-limit-alert');
+        const tableLimitAlertText = document.getElementById('table-limit-alert-text');
+
+        const hostConfirmBox = document.getElementById('host-confirm-box');
+        const hostConfirmMessage = document.getElementById('host-confirm-message');
+        const hostConfirmCancelBtn = document.getElementById('host-confirm-cancel-btn');
+        const hostConfirmAcceptBtn = document.getElementById('host-confirm-accept-btn');
+        let pendingHostConfirmAction = null;
+
+        function askHostActionConfirmation(message, onConfirm, confirmLabel = 'Sí, eliminar') {
+            if (!hostConfirmBox || !hostConfirmMessage) {
+                if (typeof onConfirm === 'function') onConfirm();
+                return;
+            }
+            pendingHostConfirmAction = onConfirm;
+            hostConfirmMessage.textContent = message;
+            if (hostConfirmAcceptBtn) hostConfirmAcceptBtn.textContent = confirmLabel;
+            hostConfirmBox.classList.remove('hidden');
+        }
+
+        function hideHostConfirmBox() {
+            pendingHostConfirmAction = null;
+            if (hostConfirmBox) hostConfirmBox.classList.add('hidden');
+        }
+
+        if (hostConfirmCancelBtn) {
+            hostConfirmCancelBtn.addEventListener('click', hideHostConfirmBox);
+        }
+        if (hostConfirmAcceptBtn) {
+            hostConfirmAcceptBtn.addEventListener('click', () => {
+                if (typeof pendingHostConfirmAction === 'function') {
+                    pendingHostConfirmAction();
+                }
+                hideHostConfirmBox();
+            });
+        }
+
+        function resetMobileZoom() {
+            const meta = document.getElementById('viewport-meta');
+            if (!meta) return;
+            meta.setAttribute('content', 'width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no');
+            setTimeout(() => {
+                meta.setAttribute('content', 'width=device-width, initial-scale=1.0, maximum-scale=5.0, user-scalable=yes');
+            }, 120);
+        }
+
+        function resetHostSessionLock() {
+            stopAutoSyncLoop();
+            hideHostConfirmBox();
+            if (hostPinInput) hostPinInput.value = '';
+            if (hostPinError) hostPinError.classList.add('hidden');
+            if (hostDashboardScreen) hostDashboardScreen.classList.add('hidden');
+            if (hostPinScreen) hostPinScreen.classList.remove('hidden');
+            if (refreshHostDataBtn) {
+                refreshHostDataBtn.classList.add('hidden');
+                refreshHostDataBtn.classList.remove('flex');
+            }
+            const syncBox = document.getElementById('host-sync-status');
+            if (syncBox) {
+                syncBox.classList.add('hidden');
+                syncBox.classList.remove('flex');
+            }
+        }
+
+        function saveGuestsAndTables() {
+            try {
+                localStorage.setItem('aimee_xv_invited_list_v12', JSON.stringify(invitedGuestsList));
+                localStorage.setItem('aimee_xv_tables_list_v3', JSON.stringify(tablesList));
+            } catch (e) {}
+        }
+
+        function syncGuestListToCloud() {
+            if (!EVENT_CONFIG.googleSheetsWebhook) return;
+            try {
+                fetch(EVENT_CONFIG.googleSheetsWebhook, {
+                    method: 'POST',
+                    mode: 'no-cors',
+                    keepalive: true,
+                    headers: { 'Content-Type': 'text/plain;charset=UTF-8' },
+                    body: JSON.stringify({
+                        action: 'sync_guests_list',
+                        tables: tablesList,
+                        guests: invitedGuestsList
+                    })
+                }).catch(() => {});
+            } catch (e) {}
+        }
+
+        function showTableLimitWarning(msg) {
+            if (!tableLimitAlert || !tableLimitAlertText) return;
+            if (!msg) {
+                tableLimitAlert.classList.add('hidden');
+                return;
+            }
+            tableLimitAlertText.textContent = msg;
+            tableLimitAlert.classList.remove('hidden');
+        }
+
+        function getTableUsedSeats(tableName, excludeIndex = -1) {
+            if (!tableName || !Array.isArray(invitedGuestsList)) return 0;
+            return invitedGuestsList.reduce((sum, guest, idx) => {
+                if (idx === excludeIndex) return sum;
+                if (guest && guest.mesa === tableName) {
+                    return sum + (Number(guest.pases) || 1);
+                }
+                return sum;
+            }, 0);
+        }
+
+        function populateTableSelects() {
+            if (!Array.isArray(tablesList) || tablesList.length === 0) {
+                tablesList = [...DEFAULT_TABLES_LIST];
+            }
+            const prevGen = genGuestTableSelect ? genGuestTableSelect.value : '';
+            const prevFilter = filterGuestTableSelect ? filterGuestTableSelect.value : 'ALL';
+
+            if (genGuestTableSelect) {
+                genGuestTableSelect.innerHTML = tablesList
+                    .map(t => `<option value="${t.replace(/"/g, '&quot;')}">${t}</option>`)
+                    .join('');
+                genGuestTableSelect.value = tablesList.includes(prevGen) ? prevGen : (tablesList[1] || tablesList[0]);
+            }
+
+            if (filterGuestTableSelect) {
+                const hasPrevFilter = prevFilter && prevFilter !== 'ALL' && tablesList.includes(prevFilter);
+                filterGuestTableSelect.innerHTML =
+                    `<option value="ALL">Todas las Mesas</option>` +
+                    tablesList.map(t => `<option value="${t.replace(/"/g, '&quot;')}">${t}</option>`).join('');
+                filterGuestTableSelect.value = hasPrevFilter ? prevFilter : 'ALL';
+            }
+
+            if (tablesChipsContainer) {
+                tablesChipsContainer.innerHTML = tablesList.map(t => {
+                    const used = getTableUsedSeats(t);
+                    const isSpecial = t === 'Extras por acomodar';
+                    const seatLabel = isSpecial ? 'Sin límite' : `${used}/10`;
+                    const removeBtnHtml = !isSpecial
+                        ? `<button type="button" data-remove-table="${t.replace(/"/g, '&quot;')}" title="Quitar ${t.replace(/"/g, '&quot;')}" class="remove-table-chip-btn ml-0.5 text-amber-200 hover:text-white font-bold cursor-pointer leading-none">×</button>`
+                        : '';
+                    return `
+                        <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-bayou-950 border border-gold-light/45 text-[11px] text-sage-100">
+                            <strong class="text-gold-light">${t}</strong>
+                            <span class="text-[10px] opacity-80">(${seatLabel})</span>
+                            ${removeBtnHtml}
+                        </span>
+                    `;
+                }).join('');
+
+                tablesChipsContainer.querySelectorAll('.remove-table-chip-btn').forEach(btn => {
+                    btn.addEventListener('click', () => {
+                        const tableName = btn.getAttribute('data-remove-table');
+                        if (!tableName || tableName === 'Extras por acomodar') return;
+                        const affectedCount = invitedGuestsList.filter(g => g.mesa === tableName).length;
+                        const confirmMsg = affectedCount > 0
+                            ? `¿Eliminar "${tableName}"? Sus ${affectedCount} invitado(s) NO se borrarán, pasarán a "Extras por acomodar".`
+                            : `¿Eliminar "${tableName}"? Los invitados nunca se borran al quitar una mesa.`;
+
+                        askHostActionConfirmation(confirmMsg, () => {
+                            tablesList = tablesList.filter(t => t !== tableName);
+                            if (!tablesList.includes('Extras por acomodar')) {
+                                tablesList.push('Extras por acomodar');
+                            }
+                            invitedGuestsList = invitedGuestsList.map(g =>
+                                g.mesa === tableName ? { ...g, mesa: 'Extras por acomodar' } : g
+                            );
+                            saveGuestsAndTables();
+                            syncGuestListToCloud();
+                            renderHostDashboard();
+                            showToast(`Mesa "${tableName}" eliminada; invitados movidos a Extras`);
+                        }, 'Sí, eliminar');
+                    });
+                });
+            }
+        }
+
+        function buildGuestInviteUrl(guest) {
+            const passes = Number(guest.pases) || 1;
+            const displayName = formatGuestDisplayName(guest.nombre, passes);
+            const baseUrl = (EVENT_CONFIG.publicSiteUrl || window.location.href.split('?')[0]).replace(/\/+$/, '');
+            const params = new URLSearchParams({
+                invitado: displayName,
+                pases: String(passes)
+            });
+            if (guest.mesa) params.set('mesa', guest.mesa);
+            return `${baseUrl}/?${params.toString()}`;
+        }
+
+        function findMatchingRsvpForGuest(guest) {
+            if (!guest || !guest.nombre || !Array.isArray(rsvpRecords)) return null;
+            const passes = Number(guest.pases) || 1;
+            const displayName = formatGuestDisplayName(guest.nombre, passes);
+            const baseNorm = normalizeGuestKey(guest.nombre);
+            const displayNorm = normalizeGuestKey(displayName);
+            return rsvpRecords.find(r => {
+                if (!r || !r.nombre) return false;
+                const rNorm = normalizeGuestKey(r.nombre);
+                return rNorm && (
+                    rNorm === baseNorm ||
+                    rNorm === displayNorm ||
+                    (baseNorm && (rNorm.includes(baseNorm) || baseNorm.includes(rNorm)))
+                );
+            }) || null;
+        }
+
+        function renderInvitedGuestsList() {
+            if (!invitedGuestsListEl) return;
+            populateTableSelects();
+
+            const totalFamilies = invitedGuestsList.length;
+            const totalSeats = invitedGuestsList.reduce((sum, g) => sum + (Number(g.pases) || 1), 0);
+            if (guestListTotalBadge) {
+                guestListTotalBadge.textContent = `${totalFamilies} fam/inv · ${totalSeats} lugares`;
+            }
+
+            const searchTerm = (filterGuestSearchInput ? filterGuestSearchInput.value : '').trim().toLowerCase();
+            const selectedTable = filterGuestTableSelect ? filterGuestTableSelect.value : 'ALL';
+
+            const filtered = invitedGuestsList
+                .map((guest, originalIndex) => ({ guest, originalIndex }))
+                .filter(({ guest }) => {
+                    const matchesTable = selectedTable === 'ALL' || guest.mesa === selectedTable;
+                    if (!matchesTable) return false;
+                    if (!searchTerm) return true;
+                    const nameMatch = String(guest.nombre || '').toLowerCase().includes(searchTerm);
+                    const phoneMatch = String(guest.telefono || '').toLowerCase().includes(searchTerm);
+                    const tableMatch = String(guest.mesa || '').toLowerCase().includes(searchTerm);
+                    return nameMatch || phoneMatch || tableMatch;
+                });
+
+            const isFiltered = selectedTable !== 'ALL' || Boolean(searchTerm);
+            if (guestFilterSummaryEl) {
+                if (isFiltered) {
+                    const shownSeats = filtered.reduce((acc, item) => acc + (Number(item.guest.pases) || 1), 0);
+                    const tableLabel = selectedTable === 'ALL' ? 'todas las mesas' : selectedTable;
+                    guestFilterSummaryEl.textContent = `Filtrado (${tableLabel}): ${filtered.length} de ${totalFamilies} invitados · ${shownSeats} lugares`;
+                } else {
+                    guestFilterSummaryEl.textContent = `Mostrando todas las mesas (${totalFamilies} invitados · ${totalSeats} lugares)`;
+                }
+            }
+            if (resetGuestFiltersBtn) {
+                resetGuestFiltersBtn.classList.toggle('hidden', !isFiltered);
+            }
+
+            if (filtered.length === 0) {
+                invitedGuestsListEl.innerHTML = `<p class="py-4 text-center text-xs text-sage-200 italic">No hay invitados que coincidan con el filtro.</p>`;
+                return;
+            }
+
+            invitedGuestsListEl.innerHTML = filtered.map(({ guest, originalIndex }) => {
+                const passes = Number(guest.pases) || 1;
+                const displayName = formatGuestDisplayName(guest.nombre, passes);
+                const seatsText = passes === 1 ? '1 lugar' : `${passes} lugares`;
+                const cleanPhone = String(guest.telefono || '').replace(/\D/g, '');
+                const waPhone = cleanPhone.length === 10 ? `52${cleanPhone}` : cleanPhone;
+                const inviteUrl = buildGuestInviteUrl(guest);
+                const waMsg = encodeURIComponent(
+                    `¡Hola *${displayName}*! Te invitamos con mucho cariño a los *XV Años de Aimee Sarai* el *Sábado 6 de Marzo del 2027* a las *19:45 hrs* en el *Salón Royal Krystal* (${guest.mesa || 'Mesa asignada'} · ${seatsText}).%0A%0AAbre tu invitación aquí:%0A${inviteUrl}`
+                ).replace(/%250A/g, '%0A');
+                const waHref = waPhone
+                    ? `https://wa.me/${waPhone}?text=${waMsg}`
+                    : `https://api.whatsapp.com/send?text=${waMsg}`;
+
+                const matchedRsvp = findMatchingRsvpForGuest(guest);
+                const isConfirmed = Boolean(matchedRsvp && matchedRsvp.asistencia === 'Confirmado');
+                const isSent = Boolean(guest.enviado || isConfirmed);
+
+                if (isConfirmed && !guest.enviado && invitedGuestsList[originalIndex]) {
+                    invitedGuestsList[originalIndex].enviado = true;
+                    saveGuestsAndTables();
+                }
+
+                return `
+                    <div class="p-3 flex items-center justify-between gap-2 hover:bg-bayou-950/50 transition-colors">
+                        <div class="min-w-0 flex-1">
+                            <div class="flex items-center gap-1.5 flex-wrap">
+                                <span class="px-2 py-0.5 rounded bg-bayou-950 border border-gold-light/40 text-[10px] font-bold text-gold-light">${guest.mesa || 'Sin mesa'}</span>
+                                <span class="font-semibold text-xs sm:text-sm text-white truncate">${displayName}</span>
+                                ${isConfirmed ? `<span class="px-1.5 py-0.5 rounded bg-emerald-900/90 border border-emerald-300/70 text-[10px] font-bold text-emerald-200 leading-none">★ Confirmó</span>` : ''}
+                            </div>
+                            <p class="text-[11px] text-gold-light mt-0.5 flex items-center flex-wrap gap-x-1.5 gap-y-0.5">
+                                <span>${seatsText}${guest.telefono ? ` · <span class="text-sage-200">${guest.telefono}</span>` : ''}</span>
+                                ${isSent
+                                    ? `<span class="px-1.5 py-0.5 rounded bg-emerald-950/90 border border-emerald-400/50 text-[10px] font-semibold text-emerald-300 leading-none">· ✓ Enviada</span>`
+                                    : `<span class="text-sage-200/80 text-[10px]">· Sin enviar</span>`
+                                }
+                            </p>
+                        </div>
+                        <div class="flex items-center gap-1.5 shrink-0">
+                            <a href="${waHref}" target="_blank" rel="noopener noreferrer"
+                               data-guest-idx="${originalIndex}"
+                               class="guest-wa-send-btn px-2.5 py-1.5 rounded-lg bg-[#25D366] hover:bg-[#20bd5a] text-white text-[11px] font-bold flex items-center gap-1 shadow cursor-pointer">
+                                <i class="fa-brands fa-whatsapp"></i> ENVIAR
+                            </a>
+                            <button type="button" data-edit-idx="${originalIndex}" title="Editar invitado"
+                                class="edit-guest-btn w-8 h-8 rounded-lg bg-bayou-950/90 hover:bg-bayou-800 border border-gold-light/35 text-gold-light flex items-center justify-center cursor-pointer">
+                                <i class="fa-solid fa-pen text-xs pointer-events-none"></i>
+                            </button>
+                            <button type="button" data-del-idx="${originalIndex}" title="Eliminar invitado"
+                                class="delete-guest-btn w-8 h-8 rounded-lg bg-bayou-950/90 hover:bg-red-900/80 border border-gold-light/30 text-sage-200 hover:text-red-200 flex items-center justify-center cursor-pointer">
+                                <i class="fa-solid fa-trash-can text-xs pointer-events-none"></i>
+                            </button>
+                        </div>
+                    </div>
+                `;
+            }).join('');
+
+            invitedGuestsListEl.querySelectorAll('.guest-wa-send-btn').forEach(btn => {
+                btn.addEventListener('click', () => {
+                    const idx = Number(btn.getAttribute('data-guest-idx'));
+                    if (invitedGuestsList[idx]) {
+                        invitedGuestsList[idx].enviado = true;
+                        saveGuestsAndTables();
+                        syncGuestListToCloud();
+                        renderInvitedGuestsList();
+                        showToast('Invitación marcada como enviada (se reflejará en el Excel)');
+                    }
+                });
+            });
+
+            invitedGuestsListEl.querySelectorAll('.edit-guest-btn').forEach(btn => {
+                btn.addEventListener('click', () => {
+                    const idx = Number(btn.getAttribute('data-edit-idx'));
+                    const guest = invitedGuestsList[idx];
+                    if (!guest) return;
+                    editingGuestIndex = idx;
+                    if (genGuestNameInput) genGuestNameInput.value = guest.nombre || '';
+                    if (genGuestPhoneInput) genGuestPhoneInput.value = guest.telefono || '';
+                    if (genGuestTableSelect && guest.mesa) genGuestTableSelect.value = guest.mesa;
+                    if (genGuestPassesSelect) genGuestPassesSelect.value = String(guest.pases || 2);
+                    if (addGuestListBtn) {
+                        addGuestListBtn.innerHTML = `<i class="fa-solid fa-floppy-disk"></i> Guardar Cambios`;
+                    }
+                    if (cancelEditGuestBtn) cancelEditGuestBtn.classList.remove('hidden');
+                    showTableLimitWarning('');
+                    if (genGuestNameInput) {
+                        genGuestNameInput.focus();
+                        genGuestNameInput.scrollIntoView({ behavior: 'smooth', block: 'center' });
+                    }
+                });
+            });
+
+            invitedGuestsListEl.querySelectorAll('.delete-guest-btn').forEach(btn => {
+                btn.addEventListener('click', () => {
+                    const idx = Number(btn.getAttribute('data-del-idx'));
+                    const target = invitedGuestsList[idx];
+                    if (!target) return;
+                    askHostActionConfirmation(`¿Eliminar a "${target.nombre}" de la lista?`, () => {
+                        markGuestAsDeleted(target.nombre);
+                        invitedGuestsList.splice(idx, 1);
+                        if (editingGuestIndex === idx) {
+                            resetGuestFormMode();
+                        }
+                        saveGuestsAndTables();
+                        syncGuestListToCloud();
+                        renderInvitedGuestsList();
+                        showToast('Invitado eliminado de la lista');
+                    }, 'Sí, eliminar');
+                });
+            });
+        }
+
+        function resetGuestFormMode() {
+            editingGuestIndex = -1;
+            if (genGuestNameInput) genGuestNameInput.value = '';
+            if (genGuestPhoneInput) genGuestPhoneInput.value = '';
+            if (addGuestListBtn) {
+                addGuestListBtn.innerHTML = `<i class="fa-solid fa-user-plus"></i> Agregar Invitado`;
+            }
+            if (cancelEditGuestBtn) cancelEditGuestBtn.classList.add('hidden');
+            showTableLimitWarning('');
+        }
+
+        if (cancelEditGuestBtn) {
+            cancelEditGuestBtn.addEventListener('click', resetGuestFormMode);
+        }
+
+        if (addGuestListBtn) {
+            addGuestListBtn.addEventListener('click', () => {
+                const name = (genGuestNameInput ? genGuestNameInput.value : '').trim();
+                const phone = (genGuestPhoneInput ? genGuestPhoneInput.value : '').trim();
+                const table = genGuestTableSelect ? genGuestTableSelect.value : 'Mesa 1';
+                const passes = parseInt(genGuestPassesSelect ? genGuestPassesSelect.value : '2', 10) || 2;
+
+                if (!name) {
+                    showToast('Escribe el nombre del invitado');
+                    return;
+                }
+
+                const usedSeats = getTableUsedSeats(table, editingGuestIndex);
+                if (table !== 'Extras por acomodar' && usedSeats + passes > 10) {
+                    showTableLimitWarning(`${table} tiene ${usedSeats}/10 lugares ocupados; no caben ${passes} pases más.`);
+                    return;
+                }
+                showTableLimitWarning('');
+
+                if (editingGuestIndex > -1 && invitedGuestsList[editingGuestIndex]) {
+                    const previousName = invitedGuestsList[editingGuestIndex].nombre;
+                    const updatedGuest = {
+                        ...invitedGuestsList[editingGuestIndex],
+                        mesa: table,
+                        nombre: name,
+                        pases: passes,
+                        telefono: phone
+                    };
+                    invitedGuestsList[editingGuestIndex] = updatedGuest;
+
+                    const prevKey = normalizeGuestKey(previousName);
+                    rsvpRecords = rsvpRecords.map(r => {
+                        if (normalizeGuestKey(r.nombre) === prevKey) {
+                            return { ...r, nombre: name, mesa: table };
+                        }
+                        return r;
+                    });
+                    try { localStorage.setItem('aimee_xv_rsvp_records', JSON.stringify(rsvpRecords)); } catch (e) {}
+
+                    saveGuestsAndTables();
+                    syncGuestListToCloud();
+                    resetGuestFormMode();
+                    renderHostDashboard();
+                    showToast('Cambios guardados (se reflejarán en el Excel)');
+                    return;
+                }
+
+                invitedGuestsList.unshift({
+                    mesa: table,
+                    nombre: name,
+                    pases: passes,
+                    telefono: phone,
+                    enviado: false
+                });
+                saveGuestsAndTables();
+                syncGuestListToCloud();
+                resetGuestFormMode();
+                renderInvitedGuestsList();
+                showToast('Invitado agregado a la lista');
+            });
+        }
+
+        if (filterGuestSearchInput) {
+            filterGuestSearchInput.addEventListener('input', renderInvitedGuestsList);
+        }
+        if (filterGuestTableSelect) {
+            filterGuestTableSelect.addEventListener('change', renderInvitedGuestsList);
+        }
+        if (resetGuestFiltersBtn) {
+            resetGuestFiltersBtn.addEventListener('click', () => {
+                if (filterGuestSearchInput) filterGuestSearchInput.value = '';
+                if (filterGuestTableSelect) filterGuestTableSelect.value = 'ALL';
+                renderInvitedGuestsList();
+            });
+        }
+        if (toggleManageTablesBtn && manageTablesBox) {
+            toggleManageTablesBtn.addEventListener('click', () => {
+                manageTablesBox.classList.toggle('hidden');
+            });
+        }
+        if (addNewTableBtn && newTableNameInput) {
+            addNewTableBtn.addEventListener('click', () => {
+                const tName = newTableNameInput.value.trim();
+                if (!tName) return;
+                if (!tablesList.includes(tName)) {
+                    const extrasIdx = tablesList.indexOf('Extras por acomodar');
+                    if (extrasIdx > -1) tablesList.splice(extrasIdx, 0, tName);
+                    else tablesList.push(tName);
+                    saveGuestsAndTables();
+                    syncGuestListToCloud();
+                    renderInvitedGuestsList();
+                    showToast(`Mesa "${tName}" agregada`);
+                }
+                newTableNameInput.value = '';
+            });
+        }
+        if (toggleBulkImportBtn && bulkImportBox) {
+            toggleBulkImportBtn.addEventListener('click', () => {
+                bulkImportBox.classList.toggle('hidden');
+            });
+        }
+        if (processBulkGuestsBtn && bulkGuestsTextarea) {
+            processBulkGuestsBtn.addEventListener('click', () => {
+                const lines = bulkGuestsTextarea.value.split('\n').map(l => l.trim()).filter(Boolean);
+                let added = 0;
+                lines.forEach(line => {
+                    const parts = line.split(',').map(p => p.trim());
+                    if (!parts[0]) return;
+                    const pases = parseInt(parts[2], 10) || 2;
+                    const mesa = parts[3] || (genGuestTableSelect ? genGuestTableSelect.value : 'Mesa 1');
+                    if (!tablesList.includes(mesa)) tablesList.push(mesa);
+                    invitedGuestsList.push({
+                        mesa: mesa,
+                        nombre: parts[0],
+                        pases: pases,
+                        telefono: parts[1] || '',
+                        enviado: false
+                    });
+                    added++;
+                });
+                if (added > 0) {
+                    saveGuestsAndTables();
+                    syncGuestListToCloud();
+                    renderInvitedGuestsList();
+                    bulkGuestsTextarea.value = '';
+                    bulkImportBox.classList.add('hidden');
+                    showToast(`${added} invitado(s) importados`);
+                }
+            });
+        }
+        if (resetDefaultExcelBtn) {
+            resetDefaultExcelBtn.addEventListener('click', () => {
+                askHostActionConfirmation('¿Restaurar la lista base de mesas e invitados?', () => {
+                    tablesList = [...DEFAULT_TABLES_LIST];
+                    invitedGuestsList = DEFAULT_EXCEL_GUESTS.map(x => ({ ...x }));
+                    saveGuestsAndTables();
+                    syncGuestListToCloud();
+                    renderInvitedGuestsList();
+                    showToast('Lista base restaurada');
+                }, 'Sí, restaurar');
+            });
+        }
+
+        function renderHostDashboard() {
+            renderInvitedGuestsList();
+            rsvpRecords = deduplicateRsvpRecords(
+                rsvpRecords.filter(r => r && r.nombre && !isGuestDeleted(r.nombre) && !isTestRecord(r))
+            );
+            const confirmedTickets = rsvpRecords.reduce((acc, r) => acc + (Number(r.confirmados) || 0), 0);
+            const declined = rsvpRecords.filter(r => r.asistencia === 'No asistirá').length;
+
+            document.getElementById('stat-total').textContent = rsvpRecords.length;
+            document.getElementById('stat-confirmed').textContent = confirmedTickets;
+            document.getElementById('stat-declined').textContent = declined;
+
+            const tbody = document.getElementById('rsvp-table-body');
+            if (rsvpRecords.length === 0) {
+                tbody.innerHTML = `<tr><td colspan="3" class="py-6 text-center text-sage-200 italic">Aún no hay respuestas registradas.</td></tr>`;
+                return;
+            }
+
+            tbody.innerHTML = rsvpRecords.map(r => {
+                const isYes = r.asistencia === 'Confirmado';
+                const badgeClass = isYes
+                    ? 'bg-emerald-950/90 text-emerald-200 border-emerald-400/50'
+                    : 'bg-red-950/90 text-red-200 border-red-400/50';
+                const passSummary = isYes
+                    ? `${r.confirmados || 1}${r.asignados && r.asignados !== 'Libre' ? ` / ${r.asignados}` : ''}`
+                    : '0';
+                return `
+                    <tr class="hover:bg-bayou-900/60">
+                        <td class="py-2.5 px-3 font-semibold text-white">
+                            ${r.nombre}
+                        </td>
+                        <td class="py-2.5 px-3">
+                            <span class="inline-block px-2 py-0.5 rounded-full border text-[11px] font-bold ${badgeClass}">${passSummary}</span>
+                        </td>
+                        <td class="py-2.5 px-3 text-sage-100">${r.mensaje || '-'}</td>
+                    </tr>
+                `;
+            }).join('');
+        }
+
+        function formatDisplayDate(rawDate) {
+            if (!rawDate || rawDate === '-') return '-';
+            const str = String(rawDate).trim();
+            const parsed = new Date(str);
+            if (!Number.isNaN(parsed.getTime()) && /T\d{2}:\d{2}/.test(str)) {
+                return parsed.toLocaleString('es-MX', { dateStyle: 'short', timeStyle: 'short' });
+            }
+            return str;
+        }
+
+        async function syncRsvpFromCloud(options = {}) {
+            const forceCloud = Boolean(options && options.forceCloud);
+            if (localCacheCleared && !forceCloud) {
+                rsvpRecords = [];
+                renderHostDashboard();
+                return { ok: true, count: 0, skippedBecauseCleared: true };
+            }
+            if (!EVENT_CONFIG.googleSheetsWebhook) return { ok: false, error: 'Sin URL de webhook' };
+            try {
+                const cacheBuster = (EVENT_CONFIG.googleSheetsWebhook.includes('?') ? '&' : '?') + '_t=' + Date.now();
+                const res = await fetch(EVENT_CONFIG.googleSheetsWebhook + cacheBuster, {
+                    method: 'GET',
+                    cache: 'no-store'
+                });
+                if (!res.ok) return { ok: false, error: 'HTTP ' + res.status };
+                const data = await res.json();
+                const incoming = Array.isArray(data) ? data : (Array.isArray(data.records) ? data.records : []);
+
+                const normalizedIncoming = incoming
+                    .filter(item => item && (item.nombre || item.Nombre))
+                    .filter(item => !isGuestDeleted(item.nombre || item.Nombre))
+                    .map(item => ({
+                        fecha: formatDisplayDate(item.fecha || item.Fecha || '-'),
+                        nombre: String(item.nombre || item.Nombre).trim(),
+                        mesa: item.mesa || item.Mesa || '-',
+                        asistencia: item.asistencia || item.Asistencia || 'Confirmado',
+                        asignados: item.asignados || item.Asignados || 'Libre',
+                        confirmados: Number(item.confirmados ?? item.Confirmados ?? 0) || 0,
+                        mensaje: item.mensaje || item.Mensaje || '-'
+                    }));
+
+                if (normalizedIncoming.length > 0) {
+                    localCacheCleared = false;
+                    try { localStorage.removeItem('aimee_xv_cache_cleared_v1'); } catch (e) {}
+                }
+
+                if (Array.isArray(data.tables) && data.tables.length > 0) {
+                    tablesList = data.tables;
+                }
+                if (Array.isArray(data.guests) && data.guests.length > 0) {
+                    invitedGuestsList = data.guests;
+                }
+                saveGuestsAndTables();
+
+                rsvpRecords = deduplicateRsvpRecords(normalizedIncoming);
+                try {
+                    localStorage.setItem('aimee_xv_rsvp_records', JSON.stringify(rsvpRecords));
+                } catch (e) {}
+                renderHostDashboard();
+                return { ok: true, count: rsvpRecords.length };
+            } catch (err) {
+                return { ok: false, error: err && err.message ? err.message : String(err) };
+            }
+        }
+
+        function setHostSyncStatus(state, message) {
+            const box = document.getElementById('host-sync-status');
+            const textEl = document.getElementById('host-sync-status-text');
+            const timeEl = document.getElementById('host-sync-timestamp');
+            if (!box || !textEl) return;
+            if (hostDashboardScreen && hostDashboardScreen.classList.contains('hidden')) {
+                box.classList.add('hidden');
+                box.classList.remove('flex');
+                return;
+            }
+
+            box.classList.remove('hidden');
+            box.classList.add('flex');
+            if (state === 'loading') {
+                textEl.innerHTML = `<i class="fa-solid fa-rotate fa-spin text-gold-light"></i><span>${message || 'Sincronizando con Google Sheets...'}</span>`;
+            } else if (state === 'error') {
+                textEl.innerHTML = `<i class="fa-solid fa-triangle-exclamation text-red-300"></i><span>${message || 'No se pudo conectar con Google Sheets'}</span>`;
+            } else {
+                textEl.innerHTML = `<i class="fa-solid fa-circle-check text-emerald-300"></i><span>${message || 'Sincronizado con Google Sheets'}</span>`;
+                if (timeEl) {
+                    timeEl.textContent = new Date().toLocaleTimeString('es-MX', { hour: '2-digit', minute: '2-digit', second: '2-digit' });
+                }
+            }
+        }
+
+        // Botón seguro: limpia caché local y recarga desde Google Sheets sin borrar datos en la nube
+        const clearLocalRsvpBtn = document.getElementById('clear-local-rsvp-btn');
+        if (clearLocalRsvpBtn) {
+            clearLocalRsvpBtn.addEventListener('click', () => {
+                askHostActionConfirmation(
+                    '¿Limpiar solo la caché local de este navegador y volver a cargar los datos desde Google Sheets?',
+                    async () => {
+                        localCacheCleared = false;
+                        try {
+                            localStorage.removeItem('aimee_xv_cache_cleared_v1');
+                            localStorage.removeItem('aimee_xv_rsvp_records');
+                        } catch (e) {}
+                        setHostSyncStatus('loading', 'Recargando desde Google Sheets...');
+                        const res = await syncRsvpFromCloud({ forceCloud: true });
+                        if (res && res.ok) {
+                            setHostSyncStatus('success', `Caché recargada (${res.count} respuesta${res.count === 1 ? '' : 's'} en Sheets)`);
+                            showToast('Caché local limpiada y sincronizada');
+                        } else {
+                            setHostSyncStatus('error', 'No se pudo conectar con Google Sheets');
+                            showToast('Caché local limpiada');
+                        }
+                    },
+                    'Sí, recargar'
+                );
+            });
+        }
+
+        if (hostPanelBtn && hostModal) {
+            hostPanelBtn.addEventListener('click', (e) => {
+                e.stopPropagation();
+                resetHostSessionLock();
+                hostModal.classList.remove('hidden');
+                resetMobileZoom();
+                if (hostPinInput) {
+                    setTimeout(() => hostPinInput.focus(), 60);
+                }
+            });
+        }
+
+        let autoSyncIntervalId = null;
+
+        function startAutoSyncLoop() {
+            if (autoSyncIntervalId) clearInterval(autoSyncIntervalId);
+            autoSyncIntervalId = setInterval(async () => {
+                if (hostModal.classList.contains('hidden') || hostDashboardScreen.classList.contains('hidden')) return;
+                const res = await syncRsvpFromCloud({ forceCloud: true });
+                if (res && res.ok) {
+                    setHostSyncStatus('success', `Actualizado (${res.count} respuesta${res.count === 1 ? '' : 's'} en Sheets)`);
+                }
+            }, 15000);
+        }
+
+        function stopAutoSyncLoop() {
+            if (autoSyncIntervalId) {
+                clearInterval(autoSyncIntervalId);
+                autoSyncIntervalId = null;
+            }
+        }
+
+        document.addEventListener('visibilitychange', async () => {
+            if (!document.hidden && !hostModal.classList.contains('hidden') && !hostDashboardScreen.classList.contains('hidden')) {
+                setHostSyncStatus('loading', 'Actualizando al volver a la pantalla...');
+                const res = await syncRsvpFromCloud({ forceCloud: true });
+                if (res && res.ok) {
+                    setHostSyncStatus('success', `Actualizado (${res.count} respuesta${res.count === 1 ? '' : 's'} en Sheets)`);
+                }
+            }
+        });
+
+        closeHostModal.addEventListener('click', () => {
+            hostModal.classList.add('hidden');
+            resetHostSessionLock();
+            resetMobileZoom();
+        });
+
+        if (refreshHostDataBtn) {
+            refreshHostDataBtn.addEventListener('click', async () => {
+                if (hostDashboardScreen.classList.contains('hidden')) {
+                    hostPinInput.focus();
+                    showToast('Ingresa tu PIN para actualizar la lista');
+                    return;
+                }
+                if (refreshHostIcon) refreshHostIcon.classList.add('fa-spin');
+                refreshHostDataBtn.disabled = true;
+                setHostSyncStatus('loading', 'Actualizando registros...');
+                renderHostDashboard();
+                const result = await syncRsvpFromCloud({ forceCloud: true });
+                if (refreshHostIcon) refreshHostIcon.classList.remove('fa-spin');
+                refreshHostDataBtn.disabled = false;
+
+                if (result && result.ok) {
+                    setHostSyncStatus('success', `Actualizado (${result.count} respuesta${result.count === 1 ? '' : 's'} en Sheets)`);
+                    showToast('Datos actualizados en tiempo real');
+                } else {
+                    setHostSyncStatus('error', 'Error al leer Google Sheets');
+                    showToast('Revisa tu conexión o implementación de Apps Script');
+                }
+            });
+        }
+
+        unlockHostBtn.addEventListener('click', async () => {
+            if (hostPinInput.value.trim() === EVENT_CONFIG.hostPin) {
+                if (filterGuestSearchInput) filterGuestSearchInput.value = '';
+                if (filterGuestTableSelect) filterGuestTableSelect.value = 'ALL';
+                hostPinScreen.classList.add('hidden');
+                hostDashboardScreen.classList.remove('hidden');
+                if (refreshHostDataBtn) {
+                    refreshHostDataBtn.classList.remove('hidden');
+                    refreshHostDataBtn.classList.add('flex');
+                }
+                resetMobileZoom();
+                try {
+                    const savedRsvp = localStorage.getItem('aimee_xv_rsvp_records');
+                    if (savedRsvp) {
+                        const parsed = JSON.parse(savedRsvp);
+                        if (Array.isArray(parsed)) rsvpRecords = parsed;
+                    }
+                } catch (e) {}
+                renderHostDashboard();
+                setHostSyncStatus('loading', 'Cargando registros desde Google Sheets...');
+                const result = await syncRsvpFromCloud({ forceCloud: true });
+                if (result && result.ok) {
+                    setHostSyncStatus('success', `Actualizado (${result.count} respuesta${result.count === 1 ? '' : 's'} en Sheets)`);
+                } else {
+                    setHostSyncStatus('error', 'No se pudo conectar con Google Sheets');
+                }
+                startAutoSyncLoop();
+            } else {
+                hostPinError.classList.remove('hidden');
+            }
+        });
+
+        hostPinInput.addEventListener('keydown', (e) => {
+            if (e.key === 'Enter') unlockHostBtn.click();
+        });
+
+        downloadExcelBtn.addEventListener('click', async () => {
+            if (!localCacheCleared) {
+                await syncRsvpFromCloud();
+            } else {
+                rsvpRecords = [];
+                renderHostDashboard();
+            }
+            rsvpRecords = deduplicateRsvpRecords(
+                rsvpRecords.filter(r => r && r.nombre && !isGuestDeleted(r.nombre) && !isTestRecord(r))
+            );
+
+            try {
+                const latestSaved = localStorage.getItem('aimee_xv_invited_list_v12');
+                if (latestSaved) {
+                    const parsedLatest = JSON.parse(latestSaved);
+                    if (Array.isArray(parsedLatest)) invitedGuestsList = parsedLatest;
+                }
+            } catch (e) {}
+
+            const matchedRecordIndices = new Set();
+            const allRowsData = [];
+
+            let totalAssignedPasses = 0;
+            let totalConfirmedPasses = 0;
+            let confirmedGuestsCount = 0;
+            let declinedGuestsCount = 0;
+            let pendingGuestsCount = 0;
+            let sentWhatsappCount = 0;
+            let messagesCount = 0;
+
+            const isSafeNameMatch = (aNorm, bNorm) => {
+                if (!aNorm || !bNorm) return false;
+                if (aNorm === bNorm) return true;
+                const aTokens = aNorm.split(' ').filter(Boolean);
+                const bTokens = bNorm.split(' ').filter(Boolean);
+                if (aTokens.length >= 2 && bTokens.length >= 2) {
+                    return aNorm.includes(bNorm) || bNorm.includes(aNorm);
+                }
+                return false;
+            };
+
+            invitedGuestsList.forEach(g => {
+                if (!g || !g.nombre || isGuestDeleted(g.nombre)) return;
+                const count = Number(g.pases) || 1;
+                const displayName = formatGuestDisplayName(g.nombre, count);
+                const baseNorm = normalizeGuestKey(g.nombre);
+                const displayNorm = normalizeGuestKey(displayName);
+
+                const rIdx = rsvpRecords.findIndex((r, idx) => {
+                    if (matchedRecordIndices.has(idx)) return false;
+                    const rNorm = normalizeGuestKey(r.nombre);
+                    return rNorm === displayNorm || rNorm === baseNorm;
+                });
+
+                const matched = rIdx !== -1 ? rsvpRecords[rIdx] : null;
+                if (rIdx !== -1) matchedRecordIndices.add(rIdx);
+
+                const asistencia = matched ? matched.asistencia : 'Pendiente por confirmar';
+                const confirmados = matched
+                    ? (matched.confirmados !== undefined ? Number(matched.confirmados) : (matched.asistencia === 'Confirmado' ? count : 0))
+                    : 0;
+                const fechaResp = matched && matched.fecha && matched.fecha !== '-' ? matched.fecha : 'Sin respuesta aún';
+                const mensajeResp = matched && matched.mensaje && matched.mensaje !== '-' ? matched.mensaje : 'Sin mensaje';
+                const phoneVal = g.telefono && String(g.telefono).trim() ? String(g.telefono).trim() : 'No registrado';
+                const isSentRow = Boolean(g.enviado || asistencia === 'Confirmado');
+                const enviadoVal = isSentRow ? 'Sí' : 'Pendiente';
+                const assignedForSummary = Number(g.pases) || 0;
+
+                totalAssignedPasses += assignedForSummary;
+                totalConfirmedPasses += confirmados;
+                if (isSentRow) sentWhatsappCount++;
+                if (matched && matched.mensaje && String(matched.mensaje).trim() !== '' && String(matched.mensaje).trim() !== '-') {
+                    messagesCount++;
+                }
+
+                if (asistencia === 'Confirmado') {
+                    confirmedGuestsCount++;
+                } else if (asistencia === 'No asistirá') {
+                    declinedGuestsCount++;
+                } else {
+                    pendingGuestsCount++;
+                }
+
+                allRowsData.push({
+                    mesa: g.mesa || 'Sin mesa asignar',
+                    invitado: displayName,
+                    telefono: phoneVal,
+                    asignados: assignedForSummary,
+                    enviado: enviadoVal,
+                    asistencia: asistencia,
+                    confirmados: confirmados,
+                    fecha: fechaResp,
+                    mensaje: mensajeResp
+                });
+            });
+
+            rsvpRecords
+                .filter((r, idx) => !matchedRecordIndices.has(idx) && r && r.nombre && !isGuestDeleted(r.nombre) && !isTestRecord(r))
+                .forEach(r => {
+                    const rNorm = normalizeGuestKey(r.nombre);
+                    const fromList = invitedGuestsList.find(g => {
+                        const gNorm = normalizeGuestKey(g.nombre);
+                        return isSafeNameMatch(gNorm, rNorm);
+                    });
+                    const extraPhoneMatch = (r.mensaje || '').match(/\b\d{10}\b/);
+                    const phoneVal = (fromList && fromList.telefono)
+                        ? String(fromList.telefono).trim()
+                        : (extraPhoneMatch ? extraPhoneMatch[0] : 'No registrado');
+                    const mesaVal = (r.mesa && r.mesa !== '-')
+                        ? r.mesa
+                        : ((fromList && fromList.mesa) ? fromList.mesa : 'Por asignar en app');
+                    const assignedVal = Number(r.asignados) || (r.confirmados ? Number(r.confirmados) : 1);
+                    const confirmedVal = r.confirmados !== undefined ? Number(r.confirmados) : (r.asistencia === 'Confirmado' ? assignedVal : 0);
+                    const cleanMsg = r.mensaje && String(r.mensaje).trim() !== '-' ? String(r.mensaje).trim() : 'Sin mensaje';
+
+                    totalAssignedPasses += assignedVal;
+                    totalConfirmedPasses += confirmedVal;
+                    sentWhatsappCount++;
+                    if (cleanMsg !== 'Sin mensaje') messagesCount++;
+                    if (r.asistencia === 'Confirmado') confirmedGuestsCount++;
+                    else if (r.asistencia === 'No asistirá') declinedGuestsCount++;
+                    else pendingGuestsCount++;
+
+                    allRowsData.push({
+                        mesa: mesaVal,
+                        invitado: r.nombre,
+                        telefono: phoneVal,
+                        asignados: assignedVal,
+                        enviado: 'Sí',
+                        asistencia: r.asistencia || 'Confirmado',
+                        confirmados: confirmedVal,
+                        fecha: r.fecha && r.fecha !== '-' ? r.fecha : 'Registrado en app',
+                        mensaje: cleanMsg
+                    });
+                });
+
+            const missingPassesCount = Math.max(0, totalAssignedPasses - totalConfirmedPasses);
+            const headers = [
+                'Mesa',
+                'Invitado',
+                'Teléfono',
+                'Boletos Asignados',
+                'WhatsApp Enviado',
+                'Asistencia',
+                'Boletos Confirmados',
+                'Fecha Respuesta',
+                'Mensaje'
+            ];
+
+            if (typeof XLSX !== 'undefined') {
+                const aoa = [
+                    ['LISTA DE INVITADOS Y CONFIRMACIONES · MIS XV AÑOS AIMEE SARAI (06 DE MARZO 2027)'],
+                    headers,
+                    ...allRowsData.map(row => [
+                        row.mesa,
+                        row.invitado,
+                        String(row.telefono),
+                        row.asignados,
+                        row.enviado,
+                        row.asistencia,
+                        row.confirmados,
+                        row.fecha,
+                        row.mensaje
+                    ]),
+                    [
+                        'TOTAL GENERAL',
+                        '',
+                        '',
+                        totalAssignedPasses,
+                        `${sentWhatsappCount} / ${allRowsData.length} enviados`,
+                        `${confirmedGuestsCount} Conf. · ${declinedGuestsCount} No · ${pendingGuestsCount} Pend.`,
+                        totalConfirmedPasses,
+                        `Faltan ${missingPassesCount} pases`,
+                        `${messagesCount} mensajes recibidos`
+                    ]
+                ];
+
+                const ws = XLSX.utils.aoa_to_sheet(aoa);
+                const thinBorder = {
+                    top: { style: 'thin', color: { rgb: 'C2D2BC' } },
+                    bottom: { style: 'thin', color: { rgb: 'C2D2BC' } },
+                    left: { style: 'thin', color: { rgb: 'C2D2BC' } },
+                    right: { style: 'thin', color: { rgb: 'C2D2BC' } }
+                };
+                const totalRowIdx = aoa.length - 1;
+
+                for (let r = 0; r < aoa.length; r++) {
+                    for (let c = 0; c < headers.length; c++) {
+                        const cellRef = XLSX.utils.encode_cell({ r, c });
+                        if (!ws[cellRef]) ws[cellRef] = { t: 's', v: '' };
+
+                        if (r === 0) {
+                            ws[cellRef].s = {
+                                fill: { fgColor: { rgb: '4B6A43' } },
+                                font: { name: 'Georgia', sz: 13, bold: true, color: { rgb: 'FFF6CE' } },
+                                alignment: { horizontal: 'center', vertical: 'center', wrapText: true },
+                                border: thinBorder
+                            };
+                        } else if (r === 1) {
+                            ws[cellRef].s = {
+                                fill: { fgColor: { rgb: '64855A' } },
+                                font: { name: 'Calibri', sz: 11, bold: true, color: { rgb: 'FFFFFF' } },
+                                alignment: { horizontal: 'center', vertical: 'center', wrapText: true },
+                                border: thinBorder
+                            };
+                        } else if (r === totalRowIdx) {
+                            ws[cellRef].s = {
+                                fill: { fgColor: { rgb: 'E5EFE2' } },
+                                font: { name: 'Calibri', sz: 11, bold: true, color: { rgb: '23391E' } },
+                                alignment: { horizontal: c === 0 ? 'left' : 'center', vertical: 'center', wrapText: true },
+                                border: {
+                                    top: { style: 'medium', color: { rgb: '64855A' } },
+                                    bottom: { style: 'medium', color: { rgb: '64855A' } },
+                                    left: { style: 'thin', color: { rgb: '9FB897' } },
+                                    right: { style: 'thin', color: { rgb: '9FB897' } }
+                                }
+                            };
+                        } else {
+                            const isEven = (r % 2) === 0;
+                            ws[cellRef].s = {
+                                fill: { fgColor: { rgb: isEven ? 'FFFFFF' : 'F2F7F0' } },
+                                font: {
+                                    name: 'Calibri',
+                                    sz: 10,
+                                    bold: c === 0 || c === 3 || c === 6,
+                                    color: { rgb: c === 0 ? '23391E' : '1A2418' }
+                                },
+                                alignment: {
+                                    horizontal: (c === 1 || c === 8) ? 'left' : 'center',
+                                    vertical: 'center',
+                                    wrapText: true
+                                },
+                                border: thinBorder
+                            };
+                        }
+                    }
+                }
+
+                ws['!rows'] = [{ hpt: 32 }, { hpt: 26 }];
+                ws['!merges'] = [
+                    { s: { r: 0, c: 0 }, e: { r: 0, c: 8 } },
+                    { s: { r: totalRowIdx, c: 0 }, e: { r: totalRowIdx, c: 2 } }
+                ];
+                ws['!cols'] = [
+                    { wch: 20 }, { wch: 32 }, { wch: 15 }, { wch: 16 },
+                    { wch: 18 }, { wch: 22 }, { wch: 18 }, { wch: 18 }, { wch: 30 }
+                ];
+
+                const wb = XLSX.utils.book_new();
+                XLSX.utils.book_append_sheet(wb, ws, 'Invitados XV Aimee');
+                XLSX.writeFile(wb, 'Lista_Invitados_XV_Aimee_Sarai.xlsx');
+                showToast('Excel (.xlsx) con diseño descargado');
+                return;
+            }
+
+            const csvEscape = (v) => `"${String(v ?? '').replace(/"/g, '""')}"`;
+            const csvLines = [
+                headers.map(csvEscape).join(','),
+                ...allRowsData.map(r => [
+                    r.mesa, r.invitado, r.telefono, r.asignados,
+                    r.enviado, r.asistencia, r.confirmados, r.fecha, r.mensaje
+                ].map(csvEscape).join(','))
+            ];
+            const blob = new Blob(['\uFEFF' + csvLines.join('\r\n')], { type: 'text/csv;charset=utf-8;' });
+            const url = URL.createObjectURL(blob);
+            const link = document.createElement('a');
+            link.href = url;
+            link.download = 'Lista_Invitados_XV_Aimee_Sarai.csv';
+            document.body.appendChild(link);
+            link.click();
+            document.body.removeChild(link);
+            URL.revokeObjectURL(url);
+            showToast('Lista descargada en formato compatible (.csv)');
+        });
+
+        const copyLiverpoolBtn = document.getElementById('copy-liverpool-btn');
+        if (copyLiverpoolBtn) {
+            copyLiverpoolBtn.addEventListener('click', () => {
+                const codeEl = document.getElementById('liverpool-event-code');
+                const code = codeEl ? codeEl.textContent.trim() : '60083843';
+                try {
+                    const tempInput = document.createElement('input');
+                    tempInput.value = code;
+                    document.body.appendChild(tempInput);
+                    tempInput.select();
+                    document.execCommand('copy');
+                    document.body.removeChild(tempInput);
+                    showToast(`Número de evento ${code} copiado`);
+                } catch (err) {
+                    showToast(`Evento Liverpool: ${code}`);
+                }
+            });
+        }
+
+        function showToast(msg) {
+            const toast = document.getElementById('toast-notification');
+            document.getElementById('toast-message').textContent = msg;
+            toast.classList.remove('opacity-0', '-translate-y-4');
+            toast.classList.add('opacity-100', 'translate-y-0');
+            setTimeout(() => {
+                toast.classList.remove('opacity-100', 'translate-y-0');
+                toast.classList.add('opacity-0', '-translate-y-4');
+            }, 3000);
+        }
+    </script>
+</body>
+</html>
