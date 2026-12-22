@@ -8,13 +8,14 @@
     <script src="https://cdn.tailwindcss.com"></script>
     <!-- xlsx-js-style para generar archivos Excel (.xlsx) con diseño, colores y bordes -->
     <script src="https://cdn.jsdelivr.net/npm/xlsx-js-style@1.2.0/dist/xlsx.bundle.js"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Alex+Brush&family=Cinzel+Decorative:wght@400;700;900&family=Cormorant+Garamond:ital,wght@0,400;0,600;0,700;1,400;1,600&family=Great+Vibes&family=Montserrat:wght@300;400;500;600;700&display=swap" rel="stylesheet">
     <!-- FontAwesome -->
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
 
     <script>
-        /* Configuración de colores y tipografías personalizadas en Tailwind */
+        /* Configuración de colores y tipografías personalizadas */
         tailwind.config = {
             theme: {
                 extend: {
@@ -184,7 +185,7 @@
             box-shadow: 0 25px 75px rgba(34, 48, 30, 0.5);
         }
 
-        /* Evita zoom molesto en dispositivos móviles al enfocar campos */
+        /* Evita el zoom automático en dispositivos móviles al enfocar campos */
         input, select, textarea {
             font-size: 16px !important;
         }
@@ -273,6 +274,11 @@
         </button>
     </div>
 
+    <!-- NOTIFICACIÓN TOAST -->
+    <div id="toast-notification" class="fixed top-5 left-1/2 -translate-x-1/2 z-[10002] px-4 py-2.5 rounded-full bg-bayou-950 border border-gold-light text-gold-light text-xs font-semibold shadow-2xl opacity-0 -translate-y-4 pointer-events-none transition-all duration-300">
+        <span id="toast-message">Listo</span>
+    </div>
+
     <!-- MODAL PANEL DE ANFITRIONA -->
     <div id="host-modal" class="hidden fixed inset-0 z-[10001] botanical-damask-bg flex items-center justify-center p-4">
         <div class="w-full max-w-lg bg-[#65845C] border-2 border-gold-light/85 rounded-3xl p-5 sm:p-6 shadow-2xl text-cream relative max-h-[90dvh] flex flex-col overflow-hidden">
@@ -311,7 +317,7 @@
                 </div>
 
                 <!-- Pantalla de acceso con PIN -->
-                <div id="host-pin-screen" class="space-y-4 py-2">
+                <div id="host-pin-screen" class="space-y-4 py-4 min-h-[260px] flex flex-col justify-center">
                     <p class="text-xs sm:text-sm text-sage-100">Ingresa el PIN de anfitriona para ver confirmaciones, gestionar mesas y descargar el Excel actualizado.</p>
                     <div class="flex gap-2">
                         <input type="password" id="host-pin-input" inputmode="numeric" pattern="[0-9]*" maxlength="6" placeholder="Ingresa tu PIN"
@@ -342,7 +348,7 @@
 
                     <!-- Gestor de lista por mesa y envío WhatsApp -->
                     <div class="p-3.5 rounded-2xl bg-bayou-950/75 border border-gold-light/40 space-y-3">
-                        <div class="flex items-center justify-between gap-2">
+                        <div class="flex items-center justify-between gap-2 flex-wrap">
                             <span class="font-deco text-xs uppercase tracking-wider text-gold-light flex items-center gap-1.5">
                                 <i class="fa-brands fa-whatsapp text-sm text-[#25D366]"></i> Lista por Mesa · Envío WhatsApp
                             </span>
@@ -350,211 +356,228 @@
                                 0 fam/inv · 0 lugares
                             </span>
                         </div>
+                        <p id="headcount-breakdown-text" class="text-[11px] text-sage-200 px-0.5">
+                            Headcount total: <strong class="text-gold-light">0 lugares</strong> (0 confirmados · 0 en extras/sin mesa)
+                        </p>
 
-                        <div id="table-limit-alert" class="hidden p-2.5 rounded-xl bg-red-950/80 border border-red-400/60 text-xs text-red-200">
+                        <div id="table-limit-alert" class="hidden px-3 py-2 rounded-xl bg-amber-950/90 border border-amber-300/70 text-[11px] text-amber-200 flex items-start gap-2">
+                            <i class="fa-solid fa-triangle-exclamation mt-0.5 shrink-0 text-amber-300"></i>
                             <span id="table-limit-alert-text"></span>
                         </div>
 
-                        <div class="grid grid-cols-1 sm:grid-cols-12 gap-2">
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
                             <input type="text" id="gen-guest-name" placeholder="Nombre del invitado o familia"
-                                class="sm:col-span-5 px-3 py-2 rounded-xl bg-bayou-900 border border-gold-light/40 text-xs text-white placeholder-sage-200/60 outline-none focus:border-gold-light">
-                            <input type="tel" id="gen-guest-phone" placeholder="Teléfono (10 dígitos)"
-                                class="sm:col-span-3 px-3 py-2 rounded-xl bg-bayou-900 border border-gold-light/40 text-xs text-white placeholder-sage-200/60 outline-none focus:border-gold-light">
-                            <select id="gen-guest-table"
-                                class="sm:col-span-2 px-2 py-2 rounded-xl bg-bayou-900 border border-gold-light/40 text-xs text-white outline-none focus:border-gold-light"></select>
-                            <select id="gen-guest-passes"
-                                class="sm:col-span-2 px-2 py-2 rounded-xl bg-bayou-900 border border-gold-light/40 text-xs text-white outline-none focus:border-gold-light">
-                                <option value="1">1 Pase</option>
-                                <option value="2" selected>2 Pases</option>
-                                <option value="3">3 Pases</option>
-                                <option value="4">4 Pases</option>
-                                <option value="5">5 Pases</option>
-                                <option value="6">6 Pases</option>
+                                class="px-3 py-2 rounded-lg bg-bayou-900 border border-gold-light/40 text-white placeholder-sage-200/60 text-xs outline-none focus:border-gold-light">
+                            <input type="tel" id="gen-guest-phone" placeholder="Celular WhatsApp (10 dígitos)"
+                                class="px-3 py-2 rounded-lg bg-bayou-900 border border-gold-light/40 text-white placeholder-sage-200/60 text-xs outline-none focus:border-gold-light">
+                        </div>
+
+                        <div class="grid grid-cols-2 gap-2">
+                            <select id="gen-guest-table" class="px-3 py-2 rounded-lg bg-bayou-900 border border-gold-light/40 text-white text-xs outline-none focus:border-gold-light"></select>
+                            <select id="gen-guest-passes" class="px-3 py-2 rounded-lg bg-bayou-900 border border-gold-light/40 text-white text-xs outline-none focus:border-gold-light">
+                                <option value="1">1 Lugar</option>
+                                <option value="2" selected>2 Lugares</option>
+                                <option value="3">3 Lugares</option>
+                                <option value="4">4 Lugares</option>
+                                <option value="5">5 Lugares</option>
+                                <option value="6">6 Lugares</option>
                             </select>
                         </div>
 
                         <div class="flex flex-wrap items-center gap-2">
                             <button type="button" id="add-guest-list-btn"
-                                class="flex-1 min-w-[150px] py-2 px-3 rounded-xl bg-gradient-to-r from-gold-light via-gold to-gold-light text-bayou-950 text-xs uppercase tracking-wider font-bold hover:brightness-105 cursor-pointer flex items-center justify-center gap-1.5">
+                                class="flex-1 py-2 px-3 rounded-lg bg-bayou-700 hover:bg-bayou-600 border border-gold-light/50 text-white text-xs font-bold flex items-center justify-center gap-1.5 cursor-pointer">
                                 <i class="fa-solid fa-user-plus"></i> Agregar Invitado
                             </button>
                             <button type="button" id="cancel-edit-guest-btn"
-                                class="hidden py-2 px-3 rounded-xl bg-bayou-900 hover:bg-bayou-800 border border-amber-300/60 text-xs text-amber-200 font-semibold cursor-pointer">
+                                class="hidden py-2 px-3 rounded-lg bg-bayou-900 hover:bg-bayou-800 border border-gold-light/40 text-sage-100 text-xs font-semibold cursor-pointer">
                                 Cancelar
                             </button>
                             <button type="button" id="toggle-manage-tables-btn"
-                                class="py-2 px-3 rounded-xl bg-bayou-900 hover:bg-bayou-800 border border-gold-light/40 text-xs text-gold-light font-semibold cursor-pointer">
+                                class="py-2 px-3 rounded-lg bg-bayou-900 hover:bg-bayou-800 border border-gold-light/40 text-gold-light text-xs font-semibold flex items-center gap-1.5 cursor-pointer">
                                 <i class="fa-solid fa-chair"></i> Mesas
                             </button>
                             <button type="button" id="toggle-bulk-import-btn"
-                                class="py-2 px-3 rounded-xl bg-bayou-900 hover:bg-bayou-800 border border-gold-light/40 text-xs text-gold-light font-semibold cursor-pointer">
-                                <i class="fa-solid fa-list-check"></i> Pegar Lista
+                                class="py-2 px-3 rounded-lg bg-bayou-900 hover:bg-bayou-800 border border-gold-light/40 text-gold-light text-xs font-semibold flex items-center gap-1.5 cursor-pointer">
+                                <i class="fa-solid fa-file-import"></i> Pegar Lista
                             </button>
                         </div>
 
-                        <!-- Administrar mesas -->
-                        <div id="manage-tables-box" class="hidden p-3 rounded-xl bg-bayou-900/90 border border-gold-light/30 space-y-2.5">
+                        <div id="manage-tables-box" class="hidden p-3 rounded-xl bg-bayou-900/95 border border-gold-light/40 space-y-2.5">
+                            <p class="text-[11px] text-sage-100">Agrega o quita mesas (máx. 10 lugares por mesa). Al quitar una mesa, sus invitados pasan a <strong class="text-gold-light">Extras por acomodar</strong>.</p>
                             <div class="flex gap-2">
-                                <input type="text" id="new-table-name-input" placeholder="Nueva mesa (ej. Mesa 24)"
-                                    class="flex-1 px-3 py-1.5 rounded-lg bg-bayou-950 border border-gold-light/40 text-xs text-white outline-none">
+                                <input type="text" id="new-table-name-input" placeholder="Ej. Mesa 24 o Mesa Familia"
+                                    class="flex-1 px-3 py-1.5 rounded-lg bg-bayou-950 border border-gold-light/40 text-white placeholder-sage-200/60 text-xs outline-none focus:border-gold-light">
                                 <button type="button" id="add-new-table-btn"
-                                    class="px-3 py-1.5 rounded-lg bg-gold text-bayou-950 text-xs font-bold cursor-pointer">
-                                    Añadir
+                                    class="px-3 py-1.5 rounded-lg bg-gold-light text-bayou-950 text-xs font-bold cursor-pointer">
+                                    + Mesa
                                 </button>
                             </div>
-                            <div id="tables-chips-container" class="flex flex-wrap gap-1.5 max-h-24 overflow-y-auto"></div>
+                            <div id="tables-chips-container" class="flex flex-wrap gap-1.5 pt-1"></div>
                         </div>
 
-                        <!-- Importación rápida -->
-                        <div id="bulk-import-box" class="hidden p-3 rounded-xl bg-bayou-900/90 border border-gold-light/30 space-y-2">
-                            <p class="text-[11px] text-sage-200">Un invitado por línea: <code class="text-gold-light">Nombre, Teléfono, Pases, Mesa</code></p>
-                            <textarea id="bulk-guests-textarea" rows="3" placeholder="Familia Pérez, 5512345678, 3, Mesa 2"
-                                class="w-full p-2.5 rounded-lg bg-bayou-950 border border-gold-light/40 text-xs text-white outline-none resize-none"></textarea>
-                            <div class="flex justify-between items-center gap-2">
+                        <div id="bulk-import-box" class="hidden p-3 rounded-xl bg-bayou-900/95 border border-gold-light/40 space-y-2">
+                            <p class="text-[11px] text-sage-100">Pega un invitado por línea con formato: <strong class="text-gold-light">Nombre, Celular, Lugares, Mesa</strong></p>
+                            <textarea id="bulk-guests-textarea" rows="3" placeholder="Familia Pérez, 5512345678, 4, Mesa 1&#10;Sofía López, 5587654321, 2, Mesa 2"
+                                class="w-full px-3 py-2 rounded-lg bg-bayou-950 border border-gold-light/40 text-white placeholder-sage-200/60 text-xs outline-none resize-none"></textarea>
+                            <div class="flex items-center justify-between gap-2">
                                 <button type="button" id="reset-default-excel-btn"
-                                    class="text-[11px] text-sage-200 underline hover:text-gold-light cursor-pointer">
+                                    class="text-[11px] text-sage-200 hover:text-gold-light underline cursor-pointer">
                                     Restaurar lista base
                                 </button>
                                 <button type="button" id="process-bulk-guests-btn"
-                                    class="px-3.5 py-1.5 rounded-lg bg-gold text-bayou-950 text-xs font-bold cursor-pointer">
-                                    Importar lista
+                                    class="px-3.5 py-1.5 rounded-lg bg-gold-light text-bayou-950 text-xs font-bold cursor-pointer">
+                                    Cargar a la lista
                                 </button>
                             </div>
                         </div>
 
-                        <!-- Filtros de lista -->
-                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
-                            <input type="text" id="filter-guest-search" placeholder="Buscar invitado o teléfono..."
-                                class="px-3 py-1.5 rounded-xl bg-bayou-900 border border-gold-light/35 text-xs text-white placeholder-sage-200/60 outline-none">
-                            <select id="filter-guest-table"
-                                class="px-3 py-1.5 rounded-xl bg-bayou-900 border border-gold-light/35 text-xs text-white outline-none"></select>
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-2 pt-1">
+                            <input type="text" id="filter-guest-search" placeholder="Buscar invitado, mesa o celular..."
+                                class="px-3 py-1.5 rounded-lg bg-bayou-900 border border-gold-light/35 text-white placeholder-sage-200/60 text-xs outline-none focus:border-gold-light">
+                            <select id="filter-guest-table" class="px-3 py-1.5 rounded-lg bg-bayou-900 border border-gold-light/35 text-white text-xs outline-none focus:border-gold-light"></select>
                         </div>
-                        <div class="flex items-center justify-between text-[11px] text-sage-200 px-0.5">
+                        <div class="flex items-center justify-between gap-2 px-0.5 text-[11px] text-sage-200">
                             <span id="guest-filter-summary">Mostrando todas las mesas</span>
-                            <button type="button" id="reset-guest-filters-btn" class="hidden underline text-gold-light hover:text-gold-bright-foil cursor-pointer">
+                            <button type="button" id="reset-guest-filters-btn" class="hidden text-gold-light hover:underline font-semibold cursor-pointer">
                                 Ver todas las mesas
                             </button>
                         </div>
 
-                        <!-- Lista de invitados -->
-                        <div id="invited-guests-list" class="max-h-56 overflow-y-auto divide-y divide-gold-light/15 rounded-xl bg-bayou-900/65 border border-gold-light/25"></div>
+                        <div id="invited-guests-list" class="max-h-56 overflow-y-auto divide-y divide-gold-light/15 rounded-xl bg-bayou-900/70 border border-gold-light/25"></div>
                     </div>
 
-                    <!-- Contadores de respuestas -->
+                    <!-- Estadísticas de confirmaciones -->
                     <div class="grid grid-cols-3 gap-2.5 text-center">
                         <div class="p-3 rounded-2xl bg-bayou-950/80 border border-gold-light/40">
-                            <span id="stat-total" class="block font-deco text-xl font-bold text-gold-light">0</span>
-                            <span class="text-[10px] uppercase tracking-wider text-sage-200">Respuestas</span>
+                            <span id="stat-total" class="block font-deco text-2xl font-bold text-gold-light">0</span>
+                            <span class="text-[11px] uppercase tracking-wider text-sage-200">Respuestas</span>
                         </div>
                         <div class="p-3 rounded-2xl bg-bayou-950/80 border border-gold-light/40">
-                            <span id="stat-confirmed" class="block font-deco text-xl font-bold text-emerald-300">0</span>
-                            <span class="text-[10px] uppercase tracking-wider text-sage-200">Boletos Conf.</span>
+                            <span id="stat-confirmed" class="block font-deco text-2xl font-bold text-emerald-300">0</span>
+                            <span class="text-[11px] uppercase tracking-wider text-sage-200">Boletos Conf.</span>
                         </div>
                         <div class="p-3 rounded-2xl bg-bayou-950/80 border border-gold-light/40">
-                            <span id="stat-declined" class="block font-deco text-xl font-bold text-red-300">0</span>
-                            <span class="text-[10px] uppercase tracking-wider text-sage-200">No Asistirán</span>
+                            <span id="stat-declined" class="block font-deco text-2xl font-bold text-red-300">0</span>
+                            <span class="text-[11px] uppercase tracking-wider text-sage-200">No Asisten</span>
                         </div>
                     </div>
 
-                    <!-- Descargar Excel -->
-                    <button type="button" id="download-excel-btn"
-                        class="w-full py-3 px-4 rounded-xl bg-gradient-to-r from-gold-light via-gold to-gold-light text-bayou-950 text-xs uppercase tracking-wider font-bold shadow-lg hover:brightness-105 cursor-pointer flex items-center justify-center gap-2">
-                        <i class="fa-solid fa-file-excel text-sm"></i>
-                        <span>Descargar Excel (Lista_Invitados_XV_Aimee_Sarai.xlsx)</span>
-                    </button>
-
-                    <!-- Tabla de respuestas en vivo -->
-                    <div class="overflow-x-auto rounded-2xl border border-gold-light/35 bg-bayou-950/75">
+                    <!-- Tabla de confirmaciones -->
+                    <div class="overflow-x-auto rounded-2xl border border-gold-light/40 bg-bayou-950/85 max-h-52">
                         <table class="w-full text-left border-collapse text-xs">
-                            <thead>
-                                <tr class="border-b border-gold-light/30 text-gold-light uppercase text-[10px] tracking-wider">
+                            <thead class="bg-bayou-900 text-gold-light uppercase tracking-wider text-[10px] sticky top-0">
+                                <tr>
                                     <th class="py-2.5 px-3">Invitado</th>
                                     <th class="py-2.5 px-3">Pases</th>
                                     <th class="py-2.5 px-3">Mensaje</th>
                                 </tr>
                             </thead>
                             <tbody id="rsvp-table-body" class="divide-y divide-gold-light/15">
-                                <tr><td colspan="3" class="py-6 text-center text-sage-200 italic">Aún no hay respuestas registradas.</td></tr>
+                                <tr>
+                                    <td colspan="3" class="py-6 text-center text-sage-200 italic">Aún no hay respuestas registradas.</td>
+                                </tr>
                             </tbody>
                         </table>
+                    </div>
+
+                    <div class="flex flex-wrap items-center justify-between gap-2 pt-1">
+                        <button type="button" id="download-excel-btn"
+                            class="w-full py-2.5 px-4 rounded-xl bg-gradient-to-r from-gold-light via-gold to-gold-light text-bayou-950 text-xs uppercase tracking-wider font-bold flex items-center justify-center gap-2 cursor-pointer hover:brightness-105">
+                            <i class="fa-solid fa-file-excel"></i> Descargar Excel (.xlsx)
+                        </button>
                     </div>
                 </div>
             </div>
         </div>
     </div>
 
-    <!-- Notificación tipo toast -->
-    <div id="toast-notification" class="fixed top-5 left-1/2 -translate-x-1/2 z-[10000] bg-bayou-950 text-gold-light px-5 py-3 rounded-full shadow-2xl border border-gold-light text-xs sm:text-sm flex items-center gap-2.5 opacity-0 pointer-events-none transition-all duration-300 -translate-y-4">
-        <i class="fa-solid fa-sparkles text-firefly"></i>
-        <span id="toast-message">Acción completada</span>
-    </div>
+    <!-- CONTENEDOR PRINCIPAL DE LA INVITACIÓN -->
+    <main id="invitation-content" class="relative z-10 py-6 px-3 sm:py-10 sm:px-6 flex justify-center">
+        <div class="w-full max-w-md bg-[#65845C] border-2 border-gold-light/85 rounded-3xl bayou-card-frame overflow-hidden relative">
 
-    <!-- 2. CONTENIDO PRINCIPAL -->
-    <main id="main-invitation" class="max-w-lg mx-auto min-h-screen bg-bayou-900/95 backdrop-blur-xl bayou-card-frame relative overflow-hidden sm:my-8 sm:rounded-[2.5rem] border-2 border-gold-light/80">
-        <div class="m-3 sm:m-4 border border-gold-light/55 rounded-[2rem] relative overflow-hidden">
-            <div class="absolute bottom-3 left-3 w-6 h-6 border-b-2 border-l-2 border-gold-light/80 rounded-bl-lg pointer-events-none z-20"></div>
-            <div class="absolute bottom-3 right-3 w-6 h-6 border-b-2 border-r-2 border-gold-light/80 rounded-br-lg pointer-events-none z-20"></div>
-
-            <section class="relative pt-6 pb-6 px-6 sm:px-8 text-center overflow-hidden">
-                <p class="font-curl text-5xl sm:text-6xl text-gold-bright-foil leading-tight mb-5 px-2">Mis XV Años</p>
-                <div class="relative max-w-[300px] sm:max-w-[310px] mx-auto mb-6 group">
-                    <div id="photo-1-frame" class="aspect-[3/4] w-full rounded-2xl overflow-hidden border-2 border-gold-light/85 bg-bayou-950/75 shadow-[0_18px_45px_rgba(38,58,24,0.45)] relative flex flex-col items-center justify-center">
-                        <img id="photo-1-img" src="https://i.postimg.cc/NMXDJZ5b/Whats-App-Image-2026-11-17-at-10-48-35-PM.jpg" alt="Fotografía XV Años Aimee Sarai"
-                             onload="document.getElementById('photo-1-fallback').classList.add('hidden')"
-                             onerror="if (!this.dataset.triedAlt) { this.dataset.triedAlt = 'true'; this.src = './foto1.jpg'; } else { this.classList.add('hidden'); }"
-                             class="w-full h-full object-cover object-top relative z-10">
-                        <div id="photo-1-fallback" class="absolute inset-0 flex flex-col items-center justify-center p-6 text-center pointer-events-none">
-                            <p class="font-curl text-3xl text-gold-foil">Aimee Sarai</p>
-                            <p class="font-serif italic text-xs text-sage-200 mt-1">Mis XV Años · 06 de Marzo 2027</p>
-                        </div>
-                    </div>
+            <!-- ENCABEZADO Y NOMBRES -->
+            <header class="pt-9 pb-7 px-6 sm:px-8 text-center reveal">
+                <p class="font-deco text-xs uppercase tracking-[0.28em] text-gold-light mb-2">Mis XV Años</p>
+                <h1 class="font-curl text-5xl sm:text-6xl text-gold-bright-foil leading-tight">
+                    Aimee Sarai
+                </h1>
+                <div class="flex items-center justify-center gap-3 max-w-[200px] mx-auto mt-3">
+                    <span class="h-px flex-1 bg-gold-light/55"></span>
+                    <i class="fa-solid fa-crown text-xs text-gold-light"></i>
+                    <span class="h-px flex-1 bg-gold-light/55"></span>
                 </div>
+            </header>
 
-                <h1 class="font-curl text-5xl sm:text-7xl text-gold-bright-foil leading-tight py-1 mb-5 px-2">Aimee Sarai</h1>
+            <!-- FAMILIA Y PADRINOS -->
+            <section class="py-6 px-6 sm:px-8 text-center border-t border-gold-light/25 reveal">
+                <div class="max-w-sm mx-auto px-5 py-6 rounded-2xl bg-bayou-950/80 border border-gold-light/45 space-y-2.5">
+                    <p class="font-serif italic text-base sm:text-lg text-sage-100">
+                        Con la bendición de Dios y el amor de mi madre:
+                    </p>
+                    <p class="font-deco text-lg sm:text-xl font-bold text-gold-light tracking-wide">
+                        Susana Romero Cabrera
+                    </p>
 
-                <div class="max-w-sm mx-auto px-5 py-6 rounded-2xl bg-bayou-950/80 border border-gold-light/40 space-y-3">
-                    <p class="font-serif italic text-base sm:text-lg text-white leading-relaxed">Con la bendición de Dios y el amor de mi madre:</p>
-                    <p class="font-serif text-xl sm:text-2xl font-bold text-gold-light tracking-wide">Susana Romero Cabrera</p>
-                    <div class="w-24 h-px bg-gradient-to-r from-transparent via-gold-light/70 to-transparent mx-auto my-2"></div>
-                    <p class="font-serif italic text-base sm:text-lg text-white leading-relaxed">En compañía de mis padrinos:</p>
-                    <div class="space-y-0.5">
-                        <p class="font-serif text-xl sm:text-2xl font-bold text-gold-light tracking-wide">Claudia A. Romero Cabrera</p>
-                        <p class="font-curl text-2xl text-white leading-none py-0.5">y</p>
-                        <p class="font-serif text-xl sm:text-2xl font-bold text-gold-light tracking-wide">J. Humberto Cabañas Mora</p>
-                    </div>
-                    <p class="font-serif italic text-base sm:text-lg text-white leading-relaxed pt-2">les invito cordialmente a celebrar con nosotros el día</p>
+                    <div class="w-28 h-px bg-gradient-to-r from-transparent via-gold-light/70 to-transparent mx-auto my-3"></div>
+
+                    <p class="font-serif italic text-base sm:text-lg text-sage-100">
+                        En compañía de mis padrinos:
+                    </p>
+                    <p class="font-deco text-base sm:text-lg font-bold text-gold-light">
+                        Claudia A. Romero Cabrera
+                    </p>
+                    <p class="font-serif italic text-base text-sage-200">y</p>
+                    <p class="font-deco text-base sm:text-lg font-bold text-gold-light">
+                        J. Humberto Cabañas Mora
+                    </p>
+
+                    <p class="font-serif italic text-base sm:text-lg text-sage-100 pt-2">
+                        les invito cordialmente a celebrar con nosotros el día
+                    </p>
                 </div>
             </section>
 
-            <!-- FECHA Y RECEPCIÓN -->
-            <section class="py-7 px-6 sm:px-8 text-center border-t border-gold-light/25 reveal">
-                <div class="max-w-sm mx-auto px-4 py-5 rounded-2xl bg-bayou-950/80 border border-gold-light/40">
-                    <div class="flex items-center justify-center gap-3 sm:gap-5">
-                        <span class="font-sans text-xs sm:text-sm uppercase tracking-[0.22em] font-bold text-white border-y border-gold-light/60 py-1.5 px-2.5">Sábado</span>
+            <!-- FECHA -->
+            <section class="py-6 px-6 sm:px-8 text-center border-t border-gold-light/25 reveal">
+                <div class="max-w-sm mx-auto px-4 py-5 rounded-2xl bg-bayou-950/80 border border-gold-light/45">
+                    <div class="flex items-center justify-center gap-3 sm:gap-4">
+                        <span class="h-px flex-1 bg-gold-light/60"></span>
+                        <span class="font-deco text-xs sm:text-sm uppercase tracking-[0.2em] text-white font-bold">SÁBADO</span>
                         <span class="font-deco text-5xl sm:text-6xl font-bold text-gold-bright-foil leading-none">6</span>
-                        <span class="font-sans text-xs sm:text-sm uppercase tracking-[0.22em] font-bold text-white border-y border-gold-light/60 py-1.5 px-2.5">Marzo</span>
+                        <span class="font-deco text-xs sm:text-sm uppercase tracking-[0.2em] text-white font-bold">MARZO</span>
+                        <span class="h-px flex-1 bg-gold-light/60"></span>
                     </div>
-                    <p class="font-deco text-lg sm:text-xl tracking-[0.35em] text-gold-light font-bold mt-2">2027</p>
+                    <p class="font-deco text-lg sm:text-xl tracking-[0.35em] text-gold-light mt-2">2027</p>
                 </div>
+            </section>
 
-                <div class="mt-6 max-w-sm mx-auto px-4 py-5 rounded-2xl bg-bayou-950/80 border border-gold-light/40 space-y-1.5">
-                    <p class="font-deco uppercase tracking-[0.26em] text-sm font-bold text-gold-light">Recepción</p>
-                    <p class="font-serif text-xl sm:text-2xl font-bold text-white">19:45 hrs</p>
-                    <p class="font-serif text-lg sm:text-xl font-bold text-white tracking-wide uppercase pt-1">Salón Royal Krystal</p>
+            <!-- RECEPCIÓN Y UBICACIÓN -->
+            <section class="py-6 px-6 sm:px-8 text-center border-t border-gold-light/25 reveal space-y-4">
+                <div class="max-w-sm mx-auto px-5 py-6 rounded-2xl bg-bayou-950/80 border border-gold-light/45 space-y-2">
+                    <h2 class="font-deco uppercase tracking-[0.22em] text-base sm:text-lg font-bold text-gold-light">Recepción</h2>
+                    <p class="font-serif text-2xl sm:text-3xl text-white">19:45 hrs</p>
+                    <p class="font-deco uppercase tracking-[0.14em] text-base sm:text-lg font-bold text-white pt-1">Salón Royal Krystal</p>
                     <div class="pt-3">
-                        <a href="https://www.google.com/maps/search/?api=1&query=Sal%C3%B3n+Royal+Krystal+Av.+Central+24-1+Ecatepec"
-                           target="_blank" rel="noopener noreferrer"
-                           class="inline-flex items-center justify-center gap-2 px-8 py-2.5 rounded-md bg-gradient-to-r from-gold-light via-gold to-gold-light text-bayou-950 border border-gold-light/80 font-sans text-xs uppercase tracking-[0.22em] font-bold shadow-[0_6px_20px_rgba(32,48,33,0.35)] hover:brightness-105 transition-all">
-                            <i class="fa-solid fa-location-dot"></i> VER UBICACIÓN
+                        <a href="https://maps.google.com/?q=Salon+Royal+Krystal+Av+Pichardo+Pagaza+Ecatepec" target="_blank" rel="noopener noreferrer"
+                           class="inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded-xl bg-gradient-to-r from-gold-light via-gold to-gold-light text-bayou-950 text-xs uppercase tracking-[0.18em] font-bold shadow-lg hover:brightness-105 transition">
+                            <i class="fa-solid fa-location-dot"></i> Ver Ubicación
                         </a>
                     </div>
                 </div>
 
-                <div class="mt-5 max-w-sm mx-auto rounded-2xl overflow-hidden border border-gold-light/50 shadow-lg bg-bayou-950">
+                <div class="max-w-sm mx-auto rounded-2xl overflow-hidden border border-gold-light/50 bg-bayou-950/85 shadow-lg">
+                    <div class="px-3.5 py-2 bg-bayou-950 border-b border-gold-light/30 flex items-center justify-between gap-2 text-left">
+                        <span class="text-xs text-gold-light font-medium truncate">Av. Pichardo Pagaza · Salón Royal Krystal</span>
+                        <a href="https://maps.google.com/?q=Salon+Royal+Krystal+Av+Pichardo+Pagaza+Ecatepec" target="_blank" rel="noopener noreferrer"
+                           class="shrink-0 text-[11px] font-bold px-2.5 py-1 rounded-lg bg-gold-light text-bayou-950 hover:brightness-105">
+                            Maps ↗
+                        </a>
+                    </div>
                     <iframe
                         title="Mapa de ubicación Salón Royal Krystal"
-                        src="https://www.google.com/maps?q=Sal%C3%B3n+Royal+Krystal+Av.+Central+24-1+Ecatepec+de+Morelos&output=embed"
-                        class="w-full h-56 border-0 block"
+                        src="https://www.google.com/maps?q=Salon+Royal+Krystal+Av+Pichardo+Pagaza+Ecatepec&output=embed"
+                        class="w-full h-52 border-0 block"
                         loading="lazy"
                         referrerpolicy="no-referrer-when-downgrade">
                     </iframe>
@@ -562,81 +585,82 @@
             </section>
 
             <!-- CUENTA REGRESIVA -->
-            <section class="py-7 px-6 sm:px-8 text-center border-t border-gold-light/25 reveal">
-                <p id="countdown-subtitle" class="font-deco uppercase tracking-[0.22em] text-xs text-gold-light font-bold mb-1">Falta muy poco</p>
-                <h2 id="countdown-title" class="font-serif text-2xl font-bold text-white mb-4">Cuenta Regresiva</h2>
-                <div class="grid grid-cols-4 gap-2 max-w-xs mx-auto">
-                    <div class="bg-bayou-950/85 backdrop-blur-sm rounded-xl p-2.5 border border-gold-light/50 shadow-md">
-                        <span id="cd-days" class="block font-deco text-xl sm:text-2xl font-bold text-gold-light">00</span>
-                        <span class="text-[11px] uppercase tracking-wider text-sage-100 font-medium block mt-0.5">Días</span>
+            <section class="py-6 px-6 sm:px-8 text-center border-t border-gold-light/25 reveal">
+                <p class="font-deco text-xs uppercase tracking-[0.25em] text-gold-light">Falta muy poco</p>
+                <h2 class="font-serif text-3xl font-bold text-white mt-1 mb-4">Cuenta Regresiva</h2>
+                <div class="max-w-sm mx-auto grid grid-cols-4 gap-2">
+                    <div class="p-3 rounded-2xl bg-bayou-950/80 border border-gold-light/45 text-center">
+                        <span id="cd-days" class="block font-deco text-2xl font-bold text-white">00</span>
+                        <span class="block text-[10px] uppercase tracking-widest text-gold-light mt-1">Días</span>
                     </div>
-                    <div class="bg-bayou-950/85 backdrop-blur-sm rounded-xl p-2.5 border border-gold-light/50 shadow-md">
-                        <span id="cd-hours" class="block font-deco text-xl sm:text-2xl font-bold text-gold-light">00</span>
-                        <span class="text-[11px] uppercase tracking-wider text-sage-100 font-medium block mt-0.5">Horas</span>
+                    <div class="p-3 rounded-2xl bg-bayou-950/80 border border-gold-light/45 text-center">
+                        <span id="cd-hours" class="block font-deco text-2xl font-bold text-white">00</span>
+                        <span class="block text-[10px] uppercase tracking-widest text-gold-light mt-1">Horas</span>
                     </div>
-                    <div class="bg-bayou-950/85 backdrop-blur-sm rounded-xl p-2.5 border border-gold-light/50 shadow-md">
-                        <span id="cd-minutes" class="block font-deco text-xl sm:text-2xl font-bold text-gold-light">00</span>
-                        <span class="text-[11px] uppercase tracking-wider text-sage-100 font-medium block mt-0.5">Min</span>
+                    <div class="p-3 rounded-2xl bg-bayou-950/80 border border-gold-light/45 text-center">
+                        <span id="cd-minutes" class="block font-deco text-2xl font-bold text-white">00</span>
+                        <span class="block text-[10px] uppercase tracking-widest text-gold-light mt-1">Min</span>
                     </div>
-                    <div class="bg-bayou-950/85 backdrop-blur-sm rounded-xl p-2.5 border border-gold-light/50 shadow-md">
-                        <span id="cd-seconds" class="block font-deco text-xl sm:text-2xl font-bold text-firefly">00</span>
-                        <span class="text-[11px] uppercase tracking-wider text-sage-100 font-medium block mt-0.5">Seg</span>
+                    <div class="p-3 rounded-2xl bg-bayou-950/80 border border-gold-light/45 text-center">
+                        <span id="cd-seconds" class="block font-deco text-2xl font-bold text-white">00</span>
+                        <span class="block text-[10px] uppercase tracking-widest text-gold-light mt-1">Seg</span>
                     </div>
                 </div>
             </section>
 
             <!-- MESA DE REGALOS -->
-            <section id="gifts-section" class="py-7 px-6 sm:px-8 text-center border-t border-gold-light/25 reveal">
-                <div class="max-w-sm mx-auto space-y-4">
+            <section class="py-6 px-6 sm:px-8 text-center border-t border-gold-light/25 reveal space-y-4">
+                <div class="max-w-sm mx-auto space-y-1.5">
                     <div class="text-gold-light text-2xl">
                         <i class="fa-solid fa-gift"></i>
                     </div>
-                    <h2 class="font-deco uppercase tracking-[0.22em] text-base sm:text-lg font-bold text-gold-light">Mesa de Regalos</h2>
-                    <p class="font-serif italic text-base sm:text-lg text-sage-100 leading-relaxed px-2">
+                    <h2 class="font-deco uppercase tracking-[0.2em] text-base sm:text-lg font-bold text-gold-light">Mesa de Regalos</h2>
+                    <p class="font-serif italic text-base sm:text-lg text-sage-100 leading-snug">
                         Tu presencia es mi mejor regalo, pero si deseas tener un detalle conmigo te comparto estas opciones:
                     </p>
+                </div>
 
-                    <div class="grid grid-cols-2 gap-3 text-center">
-                        <div class="p-4 rounded-2xl bg-bayou-950/80 border border-gold-light/45 flex flex-col justify-between space-y-3">
-                            <div>
-                                <p class="font-deco uppercase tracking-[0.14em] text-sm font-bold text-gold-light">Liverpool</p>
-                                <p class="font-serif text-xs text-sage-200 mt-1">Evento:</p>
-                                <p id="liverpool-event-code" class="font-serif text-lg font-bold text-white tracking-wider mt-0.5">60083843</p>
-                            </div>
-                            <div class="flex items-center justify-center gap-1.5">
-                                <a href="https://mesaderegalos.liverpool.com.mx/milistaderegalos/60083843" target="_blank" rel="noopener noreferrer"
-                                   class="flex-1 py-2 px-2 rounded-lg bg-bayou-800/90 hover:bg-bayou-700 border border-gold-light/50 text-[10px] font-bold uppercase tracking-wider text-white transition-colors">
-                                    <i class="fa-solid fa-gift mr-0.5 text-gold-light"></i> VER LISTA
-                                </a>
-                                <button type="button" id="copy-liverpool-btn" title="Copiar número de evento"
-                                    class="w-8 h-8 rounded-lg bg-bayou-800/90 hover:bg-bayou-700 border border-gold-light/50 text-gold-light flex items-center justify-center cursor-pointer transition-colors">
-                                    <i class="fa-regular fa-copy text-xs"></i>
-                                </button>
-                            </div>
+                <div class="max-w-sm mx-auto grid grid-cols-1 sm:grid-cols-2 gap-3">
+                    <div class="p-4 rounded-2xl bg-bayou-950/80 border border-gold-light/45 flex flex-col justify-between space-y-3">
+                        <div>
+                            <p class="font-deco text-sm font-bold text-gold-light tracking-wider">LIVERPOOL</p>
+                            <p class="text-xs text-sage-200 mt-1">Evento:</p>
+                            <p id="liverpool-event-code" class="font-deco text-lg font-bold text-white tracking-widest">60083843</p>
                         </div>
+                        <div class="flex items-center justify-center gap-1.5">
+                            <a href="https://mesaderegalos.liverpool.com.mx/milistaderegalos/60083843" target="_blank" rel="noopener noreferrer"
+                               class="px-3 py-2 rounded-lg bg-bayou-800 hover:bg-bayou-700 border border-gold-light/50 text-[11px] font-bold uppercase tracking-wider text-white">
+                                Ver Lista
+                            </a>
+                            <button type="button" id="copy-liverpool-btn" title="Copiar código de evento"
+                                class="px-2.5 py-2 rounded-lg bg-bayou-900 hover:bg-bayou-800 border border-gold-light/40 text-gold-light text-xs cursor-pointer">
+                                <i class="fa-regular fa-copy"></i>
+                            </button>
+                        </div>
+                    </div>
 
-                        <div class="p-4 rounded-2xl bg-bayou-950/80 border border-gold-light/45 flex flex-col justify-between space-y-3">
-                            <div>
-                                <p class="font-deco uppercase tracking-[0.14em] text-sm font-bold text-gold-light">Amazon</p>
-                                <p class="font-serif text-xs text-sage-200 mt-1">Lista de Deseos:</p>
-                                <p class="font-serif text-base font-bold text-white mt-0.5 leading-tight">XV Aimee Sarai</p>
-                            </div>
+                    <div class="p-4 rounded-2xl bg-bayou-950/80 border border-gold-light/45 flex flex-col justify-between space-y-3">
+                        <div>
+                            <p class="font-deco text-sm font-bold text-gold-light tracking-wider">AMAZON</p>
+                            <p class="text-xs text-sage-200 mt-1">Lista de Deseos:</p>
+                            <p class="font-deco text-base font-bold text-white">XV Aimee Sarai</p>
+                        </div>
+                        <div>
                             <a href="https://www.amazon.com.mx/registries/gl/guest-view/10EY8HA38TP34?ref_=cm_sw_r_mwn_ggr-subnav-share_SXF05FMPGFENM1HE259X&language=en-US" target="_blank" rel="noopener noreferrer"
-                               class="w-full py-2 px-2 rounded-lg bg-bayou-800/90 hover:bg-bayou-700 border border-gold-light/50 text-[10px] font-bold uppercase tracking-wider text-white transition-colors">
-                                <i class="fa-solid fa-gift mr-0.5 text-gold-light"></i> VER LISTA
+                               class="inline-block px-4 py-2 rounded-lg bg-bayou-800 hover:bg-bayou-700 border border-gold-light/50 text-[11px] font-bold uppercase tracking-wider text-white">
+                                Ver Lista
                             </a>
                         </div>
                     </div>
+                </div>
 
-                    <div class="p-4 rounded-2xl bg-bayou-950/80 border border-gold-light/45 space-y-1.5">
-                        <p class="font-deco uppercase tracking-[0.2em] text-sm font-bold text-gold-light flex items-center justify-center gap-2">
-                            <i class="fa-solid fa-envelope-open-text"></i>
-                            <span>Lluvia de Sobres</span>
-                        </p>
-                        <p class="font-serif italic text-sm sm:text-base text-sage-100 leading-relaxed">
-                            Si deseas obsequiarme un detalle en efectivo, contaremos con un buzón especial en la mesa de honor. ¡Muchas gracias!
-                        </p>
-                    </div>
+                <div class="max-w-sm mx-auto px-5 py-4 rounded-2xl bg-bayou-950/80 border border-gold-light/45 space-y-1">
+                    <p class="font-deco text-sm sm:text-base font-bold uppercase tracking-[0.16em] text-gold-light">
+                        <i class="fa-regular fa-envelope mr-1"></i> Lluvia de Sobres
+                    </p>
+                    <p class="font-serif italic text-sm sm:text-base text-sage-100 leading-relaxed">
+                        Si deseas obsequiarme un detalle en efectivo, contaremos con un buzón especial en la mesa de honor. ¡Muchas gracias!
+                    </p>
                 </div>
             </section>
 
@@ -843,19 +867,6 @@
             return false;
         }
 
-        function notifyCloudDeletion(payload) {
-            if (!EVENT_CONFIG.googleSheetsWebhook) return;
-            try {
-                fetch(EVENT_CONFIG.googleSheetsWebhook, {
-                    method: 'POST',
-                    mode: 'no-cors',
-                    keepalive: true,
-                    headers: { 'Content-Type': 'text/plain;charset=UTF-8' },
-                    body: JSON.stringify(payload || {})
-                }).catch(() => {});
-            } catch (e) {}
-        }
-
         // Control de música de fondo y apertura del sobre
         const audioPlayer = document.getElementById('evangeline-audio-player');
         const musicToggleBtn = document.getElementById('music-toggle-btn');
@@ -921,10 +932,14 @@
         function updateCountdown() {
             const diff = targetDate - Date.now();
             if (diff <= 0) return;
-            document.getElementById('cd-days').textContent = String(Math.floor(diff / 86400000)).padStart(2, '0');
-            document.getElementById('cd-hours').textContent = String(Math.floor((diff / 3600000) % 24)).padStart(2, '0');
-            document.getElementById('cd-minutes').textContent = String(Math.floor((diff / 60000) % 60)).padStart(2, '0');
-            document.getElementById('cd-seconds').textContent = String(Math.floor((diff / 1000) % 60)).padStart(2, '0');
+            const daysEl = document.getElementById('cd-days');
+            const hoursEl = document.getElementById('cd-hours');
+            const minutesEl = document.getElementById('cd-minutes');
+            const secondsEl = document.getElementById('cd-seconds');
+            if (daysEl) daysEl.textContent = String(Math.floor(diff / 86400000)).padStart(2, '0');
+            if (hoursEl) hoursEl.textContent = String(Math.floor((diff / 3600000) % 24)).padStart(2, '0');
+            if (minutesEl) minutesEl.textContent = String(Math.floor((diff / 60000) % 60)).padStart(2, '0');
+            if (secondsEl) secondsEl.textContent = String(Math.floor((diff / 1000) % 60)).padStart(2, '0');
         }
         updateCountdown();
         setInterval(updateCountdown, 1000);
@@ -1272,6 +1287,7 @@
         const resetGuestFiltersBtn = document.getElementById('reset-guest-filters-btn');
         const invitedGuestsListEl = document.getElementById('invited-guests-list');
         const guestListTotalBadge = document.getElementById('guest-list-total-badge');
+        const headcountBreakdownText = document.getElementById('headcount-breakdown-text');
         const toggleManageTablesBtn = document.getElementById('toggle-manage-tables-btn');
         const manageTablesBox = document.getElementById('manage-tables-box');
         const newTableNameInput = document.getElementById('new-table-name-input');
@@ -1486,14 +1502,86 @@
             }) || null;
         }
 
+        function ensureConfirmedGuestsInInvitedList() {
+            if (!Array.isArray(rsvpRecords) || rsvpRecords.length === 0) return;
+            let addedOrUpdated = false;
+
+            rsvpRecords.forEach(r => {
+                if (!r || !r.nombre || isGuestDeleted(r.nombre) || isTestRecord(r)) return;
+                const rNorm = normalizeGuestKey(r.nombre);
+                if (!rNorm) return;
+
+                const existingGuest = invitedGuestsList.find(g => {
+                    if (!g || !g.nombre) return false;
+                    const passes = Number(g.pases) || 1;
+                    const baseNorm = normalizeGuestKey(g.nombre);
+                    const displayNorm = normalizeGuestKey(formatGuestDisplayName(g.nombre, passes));
+                    return rNorm === baseNorm || rNorm === displayNorm || (baseNorm && (rNorm.includes(baseNorm) || baseNorm.includes(rNorm)));
+                });
+
+                const confirmedPasses = Number(r.confirmados) || Number(r.asignados) || 1;
+                const isConf = r.asistencia === 'Confirmado';
+
+                if (existingGuest) {
+                    if (isConf && !existingGuest.enviado) {
+                        existingGuest.enviado = true;
+                        addedOrUpdated = true;
+                    }
+                    if (r.mesa && r.mesa !== '-' && (!existingGuest.mesa || existingGuest.mesa === 'Extras por acomodar')) {
+                        existingGuest.mesa = r.mesa;
+                        addedOrUpdated = true;
+                    }
+                } else {
+                    const targetTable = (r.mesa && r.mesa !== '-' && tablesList.includes(r.mesa))
+                        ? r.mesa
+                        : ((r.mesa && r.mesa !== '-') ? r.mesa : 'Extras por acomodar');
+                    if (targetTable && !tablesList.includes(targetTable)) {
+                        const extrasIdx = tablesList.indexOf('Extras por acomodar');
+                        if (extrasIdx > -1) tablesList.splice(extrasIdx, 0, targetTable);
+                        else tablesList.push(targetTable);
+                    }
+                    const phoneMatch = String(r.mensaje || '').match(/\b\d{10,13}\b/);
+                    invitedGuestsList.unshift({
+                        mesa: targetTable,
+                        nombre: String(r.nombre).trim(),
+                        pases: Math.max(1, confirmedPasses),
+                        telefono: phoneMatch ? phoneMatch[0] : '',
+                        enviado: true
+                    });
+                    addedOrUpdated = true;
+                }
+            });
+
+            if (addedOrUpdated) {
+                saveGuestsAndTables();
+            }
+        }
+
         function renderInvitedGuestsList() {
             if (!invitedGuestsListEl) return;
+            ensureConfirmedGuestsInInvitedList();
             populateTableSelects();
 
             const totalFamilies = invitedGuestsList.length;
             const totalSeats = invitedGuestsList.reduce((sum, g) => sum + (Number(g.pases) || 1), 0);
+            const confirmedHeadcount = invitedGuestsList.reduce((sum, g) => {
+                const rsvp = findMatchingRsvpForGuest(g);
+                if (rsvp && rsvp.asistencia === 'Confirmado') {
+                    return sum + (Number(rsvp.confirmados) || Number(g.pases) || 1);
+                }
+                return sum;
+            }, 0);
+            const unassignedExtrasSeats = invitedGuestsList.reduce((sum, g) => {
+                const isUnassignedTable = !g.mesa || g.mesa === 'Extras por acomodar' || g.mesa === 'Sin mesa asignar';
+                return isUnassignedTable ? sum + (Number(g.pases) || 1) : sum;
+            }, 0);
+
             if (guestListTotalBadge) {
                 guestListTotalBadge.textContent = `${totalFamilies} fam/inv · ${totalSeats} lugares`;
+            }
+            if (headcountBreakdownText) {
+                headcountBreakdownText.innerHTML =
+                    `Headcount total: <strong class="text-gold-light">${totalSeats} lugares</strong> (${confirmedHeadcount} confirmados · ${unassignedExtrasSeats} en extras/sin mesa)`;
             }
 
             const searchTerm = (filterGuestSearchInput ? filterGuestSearchInput.value : '').trim().toLowerCase();
@@ -1557,12 +1645,12 @@
                     <div class="p-3 flex items-center justify-between gap-2 hover:bg-bayou-950/50 transition-colors">
                         <div class="min-w-0 flex-1">
                             <div class="flex items-center gap-1.5 flex-wrap">
-                                <span class="px-2 py-0.5 rounded bg-bayou-950 border border-gold-light/40 text-[10px] font-bold text-gold-light">${guest.mesa || 'Sin mesa'}</span>
+                                <span class="px-2 py-0.5 rounded bg-bayou-950 border border-gold-light/40 text-[10px] font-bold text-gold-light">${guest.mesa || 'Extras por acomodar'}</span>
                                 <span class="font-semibold text-xs sm:text-sm text-white truncate">${displayName}</span>
                                 ${isConfirmed ? `<span class="px-1.5 py-0.5 rounded bg-emerald-900/90 border border-emerald-300/70 text-[10px] font-bold text-emerald-200 leading-none">★ Confirmó</span>` : ''}
                             </div>
                             <p class="text-[11px] text-gold-light mt-0.5 flex items-center flex-wrap gap-x-1.5 gap-y-0.5">
-                                <span>${seatsText}${guest.telefono ? ` · <span class="text-sage-200">${guest.telefono}</span>` : ''}</span>
+                                <span>${seatsText} · <span class="text-sage-200">${guest.telefono || 'Sin celular'}</span></span>
                                 ${isSent
                                     ? `<span class="px-1.5 py-0.5 rounded bg-emerald-950/90 border border-emerald-400/50 text-[10px] font-semibold text-emerald-300 leading-none">· ✓ Enviada</span>`
                                     : `<span class="text-sage-200/80 text-[10px]">· Sin enviar</span>`
@@ -1596,7 +1684,7 @@
                         saveGuestsAndTables();
                         syncGuestListToCloud();
                         renderInvitedGuestsList();
-                        showToast('Invitación marcada como enviada (se reflejará en el Excel)');
+                        showToast('Invitación marcada como enviada');
                     }
                 });
             });
@@ -1679,14 +1767,13 @@
 
                 if (editingGuestIndex > -1 && invitedGuestsList[editingGuestIndex]) {
                     const previousName = invitedGuestsList[editingGuestIndex].nombre;
-                    const updatedGuest = {
+                    invitedGuestsList[editingGuestIndex] = {
                         ...invitedGuestsList[editingGuestIndex],
                         mesa: table,
                         nombre: name,
                         pases: passes,
                         telefono: phone
                     };
-                    invitedGuestsList[editingGuestIndex] = updatedGuest;
 
                     const prevKey = normalizeGuestKey(previousName);
                     rsvpRecords = rsvpRecords.map(r => {
@@ -1701,7 +1788,7 @@
                     syncGuestListToCloud();
                     resetGuestFormMode();
                     renderHostDashboard();
-                    showToast('Cambios guardados (se reflejarán en el Excel)');
+                    showToast('Cambios guardados');
                     return;
                 }
 
@@ -1829,9 +1916,7 @@
                     : '0';
                 return `
                     <tr class="hover:bg-bayou-900/60">
-                        <td class="py-2.5 px-3 font-semibold text-white">
-                            ${r.nombre}
-                        </td>
+                        <td class="py-2.5 px-3 font-semibold text-white">${r.nombre}</td>
                         <td class="py-2.5 px-3">
                             <span class="inline-block px-2 py-0.5 rounded-full border text-[11px] font-bold ${badgeClass}">${passSummary}</span>
                         </td>
@@ -1931,7 +2016,6 @@
             }
         }
 
-        // Botón seguro: limpia caché local y recarga desde Google Sheets sin borrar datos en la nube
         const clearLocalRsvpBtn = document.getElementById('clear-local-rsvp-btn');
         if (clearLocalRsvpBtn) {
             clearLocalRsvpBtn.addEventListener('click', () => {
@@ -2067,280 +2151,273 @@
             if (e.key === 'Enter') unlockHostBtn.click();
         });
 
-        downloadExcelBtn.addEventListener('click', async () => {
-            if (!localCacheCleared) {
-                await syncRsvpFromCloud();
-            } else {
-                rsvpRecords = [];
-                renderHostDashboard();
-            }
-            rsvpRecords = deduplicateRsvpRecords(
-                rsvpRecords.filter(r => r && r.nombre && !isGuestDeleted(r.nombre) && !isTestRecord(r))
-            );
+        if (downloadExcelBtn) {
+            downloadExcelBtn.addEventListener('click', async () => {
+                try {
+                    if (!localCacheCleared) {
+                        await syncRsvpFromCloud();
+                    } else {
+                        rsvpRecords = [];
+                        renderHostDashboard();
+                    }
+                } catch (e) {}
 
-            try {
-                const latestSaved = localStorage.getItem('aimee_xv_invited_list_v12');
-                if (latestSaved) {
-                    const parsedLatest = JSON.parse(latestSaved);
-                    if (Array.isArray(parsedLatest)) invitedGuestsList = parsedLatest;
-                }
-            } catch (e) {}
+                const allRowsData = [];
+                const matchedRecordIndices = new Set();
 
-            const matchedRecordIndices = new Set();
-            const allRowsData = [];
+                let totalAssignedPasses = 0;
+                let totalConfirmedPasses = 0;
+                let confirmedGuestsCount = 0;
+                let declinedGuestsCount = 0;
+                let pendingGuestsCount = 0;
+                let sentWhatsappCount = 0;
+                let messagesCount = 0;
 
-            let totalAssignedPasses = 0;
-            let totalConfirmedPasses = 0;
-            let confirmedGuestsCount = 0;
-            let declinedGuestsCount = 0;
-            let pendingGuestsCount = 0;
-            let sentWhatsappCount = 0;
-            let messagesCount = 0;
+                const isSafeNameMatch = (aNorm, bNorm) => {
+                    if (!aNorm || !bNorm) return false;
+                    if (aNorm === bNorm) return true;
+                    const aTokens = aNorm.split(' ').filter(Boolean);
+                    const bTokens = bNorm.split(' ').filter(Boolean);
+                    if (aTokens.length >= 2 && bTokens.length >= 2) {
+                        return aNorm.includes(bNorm) || bNorm.includes(aNorm);
+                    }
+                    return false;
+                };
 
-            const isSafeNameMatch = (aNorm, bNorm) => {
-                if (!aNorm || !bNorm) return false;
-                if (aNorm === bNorm) return true;
-                const aTokens = aNorm.split(' ').filter(Boolean);
-                const bTokens = bNorm.split(' ').filter(Boolean);
-                if (aTokens.length >= 2 && bTokens.length >= 2) {
-                    return aNorm.includes(bNorm) || bNorm.includes(aNorm);
-                }
-                return false;
-            };
+                invitedGuestsList.forEach(g => {
+                    if (!g || !g.nombre || isGuestDeleted(g.nombre)) return;
+                    const count = Number(g.pases) || 1;
+                    const displayName = formatGuestDisplayName(g.nombre, count);
+                    const baseNorm = normalizeGuestKey(g.nombre);
+                    const displayNorm = normalizeGuestKey(displayName);
 
-            invitedGuestsList.forEach(g => {
-                if (!g || !g.nombre || isGuestDeleted(g.nombre)) return;
-                const count = Number(g.pases) || 1;
-                const displayName = formatGuestDisplayName(g.nombre, count);
-                const baseNorm = normalizeGuestKey(g.nombre);
-                const displayNorm = normalizeGuestKey(displayName);
-
-                const rIdx = rsvpRecords.findIndex((r, idx) => {
-                    if (matchedRecordIndices.has(idx)) return false;
-                    const rNorm = normalizeGuestKey(r.nombre);
-                    return rNorm === displayNorm || rNorm === baseNorm;
-                });
-
-                const matched = rIdx !== -1 ? rsvpRecords[rIdx] : null;
-                if (rIdx !== -1) matchedRecordIndices.add(rIdx);
-
-                const asistencia = matched ? matched.asistencia : 'Pendiente por confirmar';
-                const confirmados = matched
-                    ? (matched.confirmados !== undefined ? Number(matched.confirmados) : (matched.asistencia === 'Confirmado' ? count : 0))
-                    : 0;
-                const fechaResp = matched && matched.fecha && matched.fecha !== '-' ? matched.fecha : 'Sin respuesta aún';
-                const mensajeResp = matched && matched.mensaje && matched.mensaje !== '-' ? matched.mensaje : 'Sin mensaje';
-                const phoneVal = g.telefono && String(g.telefono).trim() ? String(g.telefono).trim() : 'No registrado';
-                const isSentRow = Boolean(g.enviado || asistencia === 'Confirmado');
-                const enviadoVal = isSentRow ? 'Sí' : 'Pendiente';
-                const assignedForSummary = Number(g.pases) || 0;
-
-                totalAssignedPasses += assignedForSummary;
-                totalConfirmedPasses += confirmados;
-                if (isSentRow) sentWhatsappCount++;
-                if (matched && matched.mensaje && String(matched.mensaje).trim() !== '' && String(matched.mensaje).trim() !== '-') {
-                    messagesCount++;
-                }
-
-                if (asistencia === 'Confirmado') {
-                    confirmedGuestsCount++;
-                } else if (asistencia === 'No asistirá') {
-                    declinedGuestsCount++;
-                } else {
-                    pendingGuestsCount++;
-                }
-
-                allRowsData.push({
-                    mesa: g.mesa || 'Sin mesa asignar',
-                    invitado: displayName,
-                    telefono: phoneVal,
-                    asignados: assignedForSummary,
-                    enviado: enviadoVal,
-                    asistencia: asistencia,
-                    confirmados: confirmados,
-                    fecha: fechaResp,
-                    mensaje: mensajeResp
-                });
-            });
-
-            rsvpRecords
-                .filter((r, idx) => !matchedRecordIndices.has(idx) && r && r.nombre && !isGuestDeleted(r.nombre) && !isTestRecord(r))
-                .forEach(r => {
-                    const rNorm = normalizeGuestKey(r.nombre);
-                    const fromList = invitedGuestsList.find(g => {
-                        const gNorm = normalizeGuestKey(g.nombre);
-                        return isSafeNameMatch(gNorm, rNorm);
+                    const rIdx = rsvpRecords.findIndex((r, idx) => {
+                        if (matchedRecordIndices.has(idx)) return false;
+                        const rNorm = normalizeGuestKey(r.nombre);
+                        return rNorm === displayNorm || rNorm === baseNorm;
                     });
-                    const extraPhoneMatch = (r.mensaje || '').match(/\b\d{10}\b/);
-                    const phoneVal = (fromList && fromList.telefono)
-                        ? String(fromList.telefono).trim()
-                        : (extraPhoneMatch ? extraPhoneMatch[0] : 'No registrado');
-                    const mesaVal = (r.mesa && r.mesa !== '-')
-                        ? r.mesa
-                        : ((fromList && fromList.mesa) ? fromList.mesa : 'Por asignar en app');
-                    const assignedVal = Number(r.asignados) || (r.confirmados ? Number(r.confirmados) : 1);
-                    const confirmedVal = r.confirmados !== undefined ? Number(r.confirmados) : (r.asistencia === 'Confirmado' ? assignedVal : 0);
-                    const cleanMsg = r.mensaje && String(r.mensaje).trim() !== '-' ? String(r.mensaje).trim() : 'Sin mensaje';
 
-                    totalAssignedPasses += assignedVal;
-                    totalConfirmedPasses += confirmedVal;
-                    sentWhatsappCount++;
-                    if (cleanMsg !== 'Sin mensaje') messagesCount++;
-                    if (r.asistencia === 'Confirmado') confirmedGuestsCount++;
-                    else if (r.asistencia === 'No asistirá') declinedGuestsCount++;
-                    else pendingGuestsCount++;
+                    const matched = rIdx !== -1 ? rsvpRecords[rIdx] : null;
+                    if (rIdx !== -1) matchedRecordIndices.add(rIdx);
+
+                    const asistencia = matched ? matched.asistencia : 'Pendiente por confirmar';
+                    const confirmados = matched
+                        ? (matched.confirmados !== undefined ? Number(matched.confirmados) : (matched.asistencia === 'Confirmado' ? count : 0))
+                        : 0;
+                    const fechaResp = matched && matched.fecha && matched.fecha !== '-' ? matched.fecha : 'Sin respuesta aún';
+                    const mensajeResp = matched && matched.mensaje && matched.mensaje !== '-' ? matched.mensaje : 'Sin mensaje';
+                    const phoneVal = g.telefono && String(g.telefono).trim() ? String(g.telefono).trim() : 'No registrado';
+                    const isSentRow = Boolean(g.enviado || asistencia === 'Confirmado');
+                    const enviadoVal = isSentRow ? 'Sí' : 'Pendiente';
+                    const assignedForSummary = Number(g.pases) || 0;
+
+                    totalAssignedPasses += assignedForSummary;
+                    totalConfirmedPasses += confirmados;
+                    if (isSentRow) sentWhatsappCount++;
+                    if (matched && matched.mensaje && String(matched.mensaje).trim() !== '' && String(matched.mensaje).trim() !== '-') {
+                        messagesCount++;
+                    }
+
+                    if (asistencia === 'Confirmado') {
+                        confirmedGuestsCount++;
+                    } else if (asistencia === 'No asistirá') {
+                        declinedGuestsCount++;
+                    } else {
+                        pendingGuestsCount++;
+                    }
 
                     allRowsData.push({
-                        mesa: mesaVal,
-                        invitado: r.nombre,
+                        mesa: g.mesa || 'Sin mesa asignar',
+                        invitado: displayName,
                         telefono: phoneVal,
-                        asignados: assignedVal,
-                        enviado: 'Sí',
-                        asistencia: r.asistencia || 'Confirmado',
-                        confirmados: confirmedVal,
-                        fecha: r.fecha && r.fecha !== '-' ? r.fecha : 'Registrado en app',
-                        mensaje: cleanMsg
+                        asignados: assignedForSummary,
+                        enviado: enviadoVal,
+                        asistencia: asistencia,
+                        confirmados: confirmados,
+                        fecha: fechaResp,
+                        mensaje: mensajeResp
                     });
                 });
 
-            const missingPassesCount = Math.max(0, totalAssignedPasses - totalConfirmedPasses);
-            const headers = [
-                'Mesa',
-                'Invitado',
-                'Teléfono',
-                'Boletos Asignados',
-                'WhatsApp Enviado',
-                'Asistencia',
-                'Boletos Confirmados',
-                'Fecha Respuesta',
-                'Mensaje'
-            ];
+                rsvpRecords
+                    .filter((r, idx) => !matchedRecordIndices.has(idx) && r && r.nombre && !isGuestDeleted(r.nombre) && !isTestRecord(r))
+                    .forEach(r => {
+                        const rNorm = normalizeGuestKey(r.nombre);
+                        const fromList = invitedGuestsList.find(g => {
+                            const gNorm = normalizeGuestKey(g.nombre);
+                            return isSafeNameMatch(gNorm, rNorm);
+                        });
+                        const extraPhoneMatch = (r.mensaje || '').match(/\b\d{10}\b/);
+                        const phoneVal = (fromList && fromList.telefono)
+                            ? String(fromList.telefono).trim()
+                            : (extraPhoneMatch ? extraPhoneMatch[0] : 'No registrado');
+                        const mesaVal = (r.mesa && r.mesa !== '-')
+                            ? r.mesa
+                            : ((fromList && fromList.mesa) ? fromList.mesa : 'Por asignar en app');
+                        const assignedVal = Number(r.asignados) || (r.confirmados ? Number(r.confirmados) : 1);
+                        const confirmedVal = r.confirmados !== undefined ? Number(r.confirmados) : (r.asistencia === 'Confirmado' ? assignedVal : 0);
+                        const cleanMsg = r.mensaje && String(r.mensaje).trim() !== '-' ? String(r.mensaje).trim() : 'Sin mensaje';
 
-            if (typeof XLSX !== 'undefined') {
-                const aoa = [
-                    ['LISTA DE INVITADOS Y CONFIRMACIONES · MIS XV AÑOS AIMEE SARAI (06 DE MARZO 2027)'],
-                    headers,
-                    ...allRowsData.map(row => [
-                        row.mesa,
-                        row.invitado,
-                        String(row.telefono),
-                        row.asignados,
-                        row.enviado,
-                        row.asistencia,
-                        row.confirmados,
-                        row.fecha,
-                        row.mensaje
-                    ]),
-                    [
-                        'TOTAL GENERAL',
-                        '',
-                        '',
-                        totalAssignedPasses,
-                        `${sentWhatsappCount} / ${allRowsData.length} enviados`,
-                        `${confirmedGuestsCount} Conf. · ${declinedGuestsCount} No · ${pendingGuestsCount} Pend.`,
-                        totalConfirmedPasses,
-                        `Faltan ${missingPassesCount} pases`,
-                        `${messagesCount} mensajes recibidos`
-                    ]
+                        totalAssignedPasses += assignedVal;
+                        totalConfirmedPasses += confirmedVal;
+                        sentWhatsappCount++;
+                        if (cleanMsg !== 'Sin mensaje') messagesCount++;
+                        if (r.asistencia === 'Confirmado') confirmedGuestsCount++;
+                        else if (r.asistencia === 'No asistirá') declinedGuestsCount++;
+                        else pendingGuestsCount++;
+
+                        allRowsData.push({
+                            mesa: mesaVal,
+                            invitado: r.nombre,
+                            telefono: phoneVal,
+                            asignados: assignedVal,
+                            enviado: 'Sí',
+                            asistencia: r.asistencia || 'Confirmado',
+                            confirmados: confirmedVal,
+                            fecha: r.fecha && r.fecha !== '-' ? r.fecha : 'Registrado en app',
+                            mensaje: cleanMsg
+                        });
+                    });
+
+                const missingPassesCount = Math.max(0, totalAssignedPasses - totalConfirmedPasses);
+                const headers = [
+                    'Mesa',
+                    'Invitado',
+                    'Teléfono',
+                    'Boletos Asignados',
+                    'WhatsApp Enviado',
+                    'Asistencia',
+                    'Boletos Confirmados',
+                    'Fecha Respuesta',
+                    'Mensaje'
                 ];
 
-                const ws = XLSX.utils.aoa_to_sheet(aoa);
-                const thinBorder = {
-                    top: { style: 'thin', color: { rgb: 'C2D2BC' } },
-                    bottom: { style: 'thin', color: { rgb: 'C2D2BC' } },
-                    left: { style: 'thin', color: { rgb: 'C2D2BC' } },
-                    right: { style: 'thin', color: { rgb: 'C2D2BC' } }
-                };
-                const totalRowIdx = aoa.length - 1;
+                if (typeof XLSX !== 'undefined') {
+                    const aoa = [
+                        ['LISTA DE INVITADOS Y CONFIRMACIONES · MIS XV AÑOS AIMEE SARAI (06 DE MARZO 2027)'],
+                        headers,
+                        ...allRowsData.map(row => [
+                            row.mesa,
+                            row.invitado,
+                            String(row.telefono),
+                            row.asignados,
+                            row.enviado,
+                            row.asistencia,
+                            row.confirmados,
+                            row.fecha,
+                            row.mensaje
+                        ]),
+                        [
+                            'TOTAL GENERAL',
+                            '',
+                            '',
+                            totalAssignedPasses,
+                            `${sentWhatsappCount} / ${allRowsData.length} enviados`,
+                            `${confirmedGuestsCount} Conf. · ${declinedGuestsCount} No · ${pendingGuestsCount} Pend.`,
+                            totalConfirmedPasses,
+                            `Faltan ${missingPassesCount} pases (Headcount: ${totalAssignedPasses})`,
+                            `${messagesCount} mensajes recibidos`
+                        ]
+                    ];
 
-                for (let r = 0; r < aoa.length; r++) {
-                    for (let c = 0; c < headers.length; c++) {
-                        const cellRef = XLSX.utils.encode_cell({ r, c });
-                        if (!ws[cellRef]) ws[cellRef] = { t: 's', v: '' };
+                    const ws = XLSX.utils.aoa_to_sheet(aoa);
+                    const thinBorder = {
+                        top: { style: 'thin', color: { rgb: 'C2D2BC' } },
+                        bottom: { style: 'thin', color: { rgb: 'C2D2BC' } },
+                        left: { style: 'thin', color: { rgb: 'C2D2BC' } },
+                        right: { style: 'thin', color: { rgb: 'C2D2BC' } }
+                    };
+                    const totalRowIdx = aoa.length - 1;
 
-                        if (r === 0) {
-                            ws[cellRef].s = {
-                                fill: { fgColor: { rgb: '4B6A43' } },
-                                font: { name: 'Georgia', sz: 13, bold: true, color: { rgb: 'FFF6CE' } },
-                                alignment: { horizontal: 'center', vertical: 'center', wrapText: true },
-                                border: thinBorder
-                            };
-                        } else if (r === 1) {
-                            ws[cellRef].s = {
-                                fill: { fgColor: { rgb: '64855A' } },
-                                font: { name: 'Calibri', sz: 11, bold: true, color: { rgb: 'FFFFFF' } },
-                                alignment: { horizontal: 'center', vertical: 'center', wrapText: true },
-                                border: thinBorder
-                            };
-                        } else if (r === totalRowIdx) {
-                            ws[cellRef].s = {
-                                fill: { fgColor: { rgb: 'E5EFE2' } },
-                                font: { name: 'Calibri', sz: 11, bold: true, color: { rgb: '23391E' } },
-                                alignment: { horizontal: c === 0 ? 'left' : 'center', vertical: 'center', wrapText: true },
-                                border: {
-                                    top: { style: 'medium', color: { rgb: '64855A' } },
-                                    bottom: { style: 'medium', color: { rgb: '64855A' } },
-                                    left: { style: 'thin', color: { rgb: '9FB897' } },
-                                    right: { style: 'thin', color: { rgb: '9FB897' } }
-                                }
-                            };
-                        } else {
-                            const isEven = (r % 2) === 0;
-                            ws[cellRef].s = {
-                                fill: { fgColor: { rgb: isEven ? 'FFFFFF' : 'F2F7F0' } },
-                                font: {
-                                    name: 'Calibri',
-                                    sz: 10,
-                                    bold: c === 0 || c === 3 || c === 6,
-                                    color: { rgb: c === 0 ? '23391E' : '1A2418' }
-                                },
-                                alignment: {
-                                    horizontal: (c === 1 || c === 8) ? 'left' : 'center',
-                                    vertical: 'center',
-                                    wrapText: true
-                                },
-                                border: thinBorder
-                            };
+                    for (let r = 0; r < aoa.length; r++) {
+                        for (let c = 0; c < headers.length; c++) {
+                            const cellRef = XLSX.utils.encode_cell({ r, c });
+                            if (!ws[cellRef]) ws[cellRef] = { t: 's', v: '' };
+
+                            if (r === 0) {
+                                ws[cellRef].s = {
+                                    fill: { fgColor: { rgb: '4B6A43' } },
+                                    font: { name: 'Georgia', sz: 13, bold: true, color: { rgb: 'FFF6CE' } },
+                                    alignment: { horizontal: 'center', vertical: 'center', wrapText: true },
+                                    border: thinBorder
+                                };
+                            } else if (r === 1) {
+                                ws[cellRef].s = {
+                                    fill: { fgColor: { rgb: '64855A' } },
+                                    font: { name: 'Calibri', sz: 11, bold: true, color: { rgb: 'FFFFFF' } },
+                                    alignment: { horizontal: 'center', vertical: 'center', wrapText: true },
+                                    border: thinBorder
+                                };
+                            } else if (r === totalRowIdx) {
+                                ws[cellRef].s = {
+                                    fill: { fgColor: { rgb: 'E5EFE2' } },
+                                    font: { name: 'Calibri', sz: 11, bold: true, color: { rgb: '23391E' } },
+                                    alignment: { horizontal: c === 0 ? 'left' : 'center', vertical: 'center', wrapText: true },
+                                    border: {
+                                        top: { style: 'medium', color: { rgb: '64855A' } },
+                                        bottom: { style: 'medium', color: { rgb: '64855A' } },
+                                        left: { style: 'thin', color: { rgb: '9FB897' } },
+                                        right: { style: 'thin', color: { rgb: '9FB897' } }
+                                    }
+                                };
+                            } else {
+                                const isEven = (r % 2) === 0;
+                                ws[cellRef].s = {
+                                    fill: { fgColor: { rgb: isEven ? 'FFFFFF' : 'F2F7F0' } },
+                                    font: {
+                                        name: 'Calibri',
+                                        sz: 10,
+                                        bold: c === 0 || c === 3 || c === 6,
+                                        color: { rgb: c === 0 ? '23391E' : '1A2418' }
+                                    },
+                                    alignment: {
+                                        horizontal: (c === 1 || c === 8) ? 'left' : 'center',
+                                        vertical: 'center',
+                                        wrapText: true
+                                    },
+                                    border: thinBorder
+                                };
+                            }
                         }
                     }
+
+                    ws['!rows'] = [{ hpt: 32 }, { hpt: 26 }];
+                    ws['!merges'] = [
+                        { s: { r: 0, c: 0 }, e: { r: 0, c: 8 } },
+                        { s: { r: totalRowIdx, c: 0 }, e: { r: totalRowIdx, c: 2 } }
+                    ];
+                    ws['!cols'] = [
+                        { wch: 20 }, { wch: 32 }, { wch: 15 }, { wch: 16 },
+                        { wch: 18 }, { wch: 22 }, { wch: 18 }, { wch: 18 }, { wch: 30 }
+                    ];
+
+                    const wb = XLSX.utils.book_new();
+                    XLSX.utils.book_append_sheet(wb, ws, 'Invitados XV Aimee');
+                    XLSX.writeFile(wb, 'Lista_Invitados_XV_Aimee_Sarai.xlsx');
+                    showToast('Excel (.xlsx) con diseño descargado');
+                    return;
                 }
 
-                ws['!rows'] = [{ hpt: 32 }, { hpt: 26 }];
-                ws['!merges'] = [
-                    { s: { r: 0, c: 0 }, e: { r: 0, c: 8 } },
-                    { s: { r: totalRowIdx, c: 0 }, e: { r: totalRowIdx, c: 2 } }
+                const csvEscape = (v) => `"${String(v ?? '').replace(/"/g, '""')}"`;
+                const csvLines = [
+                    headers.map(csvEscape).join(','),
+                    ...allRowsData.map(r => [
+                        r.mesa, r.invitado, r.telefono, r.asignados,
+                        r.enviado, r.asistencia, r.confirmados, r.fecha, r.mensaje
+                    ].map(csvEscape).join(','))
                 ];
-                ws['!cols'] = [
-                    { wch: 20 }, { wch: 32 }, { wch: 15 }, { wch: 16 },
-                    { wch: 18 }, { wch: 22 }, { wch: 18 }, { wch: 18 }, { wch: 30 }
-                ];
-
-                const wb = XLSX.utils.book_new();
-                XLSX.utils.book_append_sheet(wb, ws, 'Invitados XV Aimee');
-                XLSX.writeFile(wb, 'Lista_Invitados_XV_Aimee_Sarai.xlsx');
-                showToast('Excel (.xlsx) con diseño descargado');
-                return;
-            }
-
-            const csvEscape = (v) => `"${String(v ?? '').replace(/"/g, '""')}"`;
-            const csvLines = [
-                headers.map(csvEscape).join(','),
-                ...allRowsData.map(r => [
-                    r.mesa, r.invitado, r.telefono, r.asignados,
-                    r.enviado, r.asistencia, r.confirmados, r.fecha, r.mensaje
-                ].map(csvEscape).join(','))
-            ];
-            const blob = new Blob(['\uFEFF' + csvLines.join('\r\n')], { type: 'text/csv;charset=utf-8;' });
-            const url = URL.createObjectURL(blob);
-            const link = document.createElement('a');
-            link.href = url;
-            link.download = 'Lista_Invitados_XV_Aimee_Sarai.csv';
-            document.body.appendChild(link);
-            link.click();
-            document.body.removeChild(link);
-            URL.revokeObjectURL(url);
-            showToast('Lista descargada en formato compatible (.csv)');
-        });
+                const blob = new Blob(['\uFEFF' + csvLines.join('\r\n')], { type: 'text/csv;charset=utf-8;' });
+                const url = URL.createObjectURL(blob);
+                const link = document.createElement('a');
+                link.href = url;
+                link.download = 'Lista_Invitados_XV_Aimee_Sarai.csv';
+                document.body.appendChild(link);
+                link.click();
+                document.body.removeChild(link);
+                URL.revokeObjectURL(url);
+                showToast('Lista descargada en formato compatible (.csv)');
+            });
+        }
 
         const copyLiverpoolBtn = document.getElementById('copy-liverpool-btn');
         if (copyLiverpoolBtn) {
